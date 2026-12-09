@@ -1,6 +1,6 @@
 // Prepara el paquete de npm a partir de index.html: ultima.js (versión, novedades, permisos y huella) y app.js (la app entera).
 // La app de cada uno carga ultima.js para saber si hay versión nueva, y app.js al pulsar «Actualizar».
-// Uso: node scripts/empaquetar.mjs [etiqueta]   (en GitHub Actions, la etiqueta del push, por ejemplo v1.30.0.0)
+// Uso: node scripts/empaquetar.mjs [etiqueta]   (la etiqueta, por ejemplo v1.30.0.0, es opcional: si se da, se comprueba que coincide)
 import fs from "node:fs";
 import crypto from "node:crypto";
 

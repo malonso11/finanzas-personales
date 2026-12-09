@@ -42,4 +42,4 @@ Se conectan en claude.ai › Ajustes › Conectores. La app explica los pasos en
 
 ## Para quien la mantiene
 
-Cada versión que se comparte se marca con una etiqueta `vX.Y.Z.W`. Al subir la etiqueta, GitHub Actions la publica en npm (`@malonso11_/finanzas-personales`), que es de donde cada copia comprueba si hay versión nueva (claude.ai deja cargar código de jsDelivr, pero no descargar archivos de GitHub).
+Cada versión que se comparte se sube a `main`. Al cambiar `index.html`, GitHub Actions la publica en npm (`@malonso11_/finanzas-personales`), que es de donde cada copia comprueba si hay versión nueva (claude.ai deja cargar código de jsDelivr, pero no descargar archivos de GitHub), y le pone la etiqueta `vX.Y.Z.W`.

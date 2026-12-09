@@ -1,11 +1,14 @@
-# Al subir una etiqueta de versión (por ejemplo v1.30.0.0), publica esa versión en npm.
+# Cada vez que cambia index.html en main (solo se suben las versiones que se comparten), publica esa versión en npm
+# y le pone su etiqueta (vX.Y.Z.W). Si esa versión ya está en npm, no hace nada.
 # Usa el secreto NPM_TOKEN del repositorio (Settings › Secrets and variables › Actions).
 name: Publicar en npm
 on:
   push:
-    tags: ["v*"]
+    branches: [main]
+    paths: [index.html]
+  workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   npm:
     runs-on: ubuntu-latest
@@ -16,9 +19,23 @@ jobs:
           node-version: 22
           registry-url: https://registry.npmjs.org
       - name: Preparar el paquete
-        run: node scripts/empaquetar.mjs "$GITHUB_REF_NAME"
+        id: pkg
+        run: |
+          node scripts/empaquetar.mjs
+          echo "v=$(node -p "require('fs').readFileSync('index.html','utf8').match(/const APP_VERSION=\"([0-9.]+)\"/)[1]")" >> "$GITHUB_OUTPUT"
+          echo "npm=$(node -p "require('./npm/package.json').version")" >> "$GITHUB_OUTPUT"
+      - name: ¿Ya está publicada?
+        id: ya
+        run: |
+          if npm view "@malonso11_/finanzas-personales@${{ steps.pkg.outputs.npm }}" version >/dev/null 2>&1; then echo "si=1" >> "$GITHUB_OUTPUT"; else echo "si=0" >> "$GITHUB_OUTPUT"; fi
       - name: Publicar
+        if: steps.ya.outputs.si == '0'
         working-directory: npm
         run: npm publish --access public
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      - name: Etiqueta de la versión
+        if: steps.ya.outputs.si == '0'
+        run: |
+          git tag "v${{ steps.pkg.outputs.v }}"
+          git push origin "v${{ steps.pkg.outputs.v }}"
