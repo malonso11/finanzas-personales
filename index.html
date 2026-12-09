@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><!--
-  Finanzas personales v1.32.2.0
+  Finanzas personales v1.32.1.0
 
   Para publicarla como artifact de claude.ai, publícala tal cual (sin cambiar el código) declarando estas funciones (capabilities):
   {"artifact":{},"assets":{},"db":{},"downloads":{},"mcp":{"servers":[{"server":"Alpha Vantage MCP Server","tools":["GLOBAL_QUOTE","SYMBOL_SEARCH"]},{"server":"Google Drive","tools":["create_file","trash_file"]},{"server":"Google Calendar","tools":["list_calendars","list_events","create_event","update_event","delete_event"]}]},"sample":{"images":true},"user":{}}
@@ -1787,7 +1787,7 @@ label.f.chk-row{flex-direction:row;align-items:flex-start;gap:10px}
 .dx-dias{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s3);align-items:center;margin:var(--s2) 0}
 .dx-dias i{color:var(--accent)}
 .pila{display:flex;flex-direction:column;gap:var(--s1);min-width:0}
-.pila-track{display:grid;grid-auto-flow:column;grid-auto-columns:100%;align-items:start;transition:height .25s ease;box-sizing:border-box;gap:var(--s4);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;padding:var(--s2) var(--s1);margin:calc(-1 * var(--s2)) calc(-1 * var(--s1)) 0;scroll-padding:0 var(--s1)}
+.pila-track{display:grid;grid-auto-flow:column;grid-auto-columns:100%;gap:var(--s4);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;padding:var(--s2) var(--s1);margin:calc(-1 * var(--s2)) calc(-1 * var(--s1)) 0;scroll-padding:0 var(--s1)}
 .pila-track::-webkit-scrollbar{display:none}
 .pila-s{position:relative;scroll-snap-align:start;scroll-snap-stop:always;min-width:0;display:flex}
 .pila-s>.panel{flex:1;min-width:0;margin:0;display:flex;flex-direction:column;gap:var(--s2)}
@@ -1801,7 +1801,7 @@ label.f.chk-row{flex-direction:row;align-items:flex-start;gap:10px}
 .pila-dot[aria-current="true"] span{width:20px;background:var(--accent);opacity:1}
 .pila-dot:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 @media (max-width:899px){.btn.sm.pila-fl{width:44px;min-height:44px}.pila-dot{width:36px;height:44px}}
-@media (prefers-reduced-motion:reduce){.pila-dot span,.pila-track{transition:none}}
+@media (prefers-reduced-motion:reduce){.pila-dot span{transition:none}}
 .pila .ini-como .kpi{background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:0;padding:var(--s2) 0}
 .pila .ini-como .kpis{margin:0}
 @media (max-width:899px){.pila .ini-como .kpis{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--s4)}}
@@ -3368,9 +3368,8 @@ const CONDICIONES_APP=()=>["- Es un único index.html autocontenido (CSS, JS y f
 const PROMPT_APP=()=>["Instala la app «Finanzas personales» como artifact nuevo de claude.ai.","","- Descarga el archivo de la última Release: "+REPO_URL+"/releases/latest/download/index.html","- Publícalo como artifact tal cual: es un único archivo autocontenido de 1,5 MB; no lo reescribas, reformatees ni «mejores».","- Declara exactamente estas funciones (capabilities):","  "+JSON.stringify(CAPACIDADES),"- Al terminar, dame el enlace del artifact, la versión, el tamaño y el sha256 del archivo publicado.","- Escríbeme en español de España."].join("\n");
 const CLAUDE_MD=()=>["# Finanzas personales v"+APP_VERSION,"","App de finanzas personales en un solo archivo: `index.html`. Se usa publicada como artifact de claude.ai.","","## Publicarla y mantenerla",""].concat(CONDICIONES_APP(),["","## Fuera de Claude","","Abierto en un navegador, `index.html` funciona sin nada más: guarda los datos en ese navegador y oculta lo que depende de Claude (clasificar y leer capturas, tickets, cotizaciones y Google Drive).",""]).join("\n");
 const APP_LIMPIA=()=>FUENTE_APP.replace(/^<!doctype html>/,m=>m+"\n"+AVISO_ARTIFACT()).replace(/\/\*personal:(\[\]|\{\}|"")\*\/[\s\S]*?\/\*\/personal\*\//g,"$1");
-const APP_VERSION="1.32.2.0";
+const APP_VERSION="1.32.1.0";
 const CHANGELOG=[
- ["1.32.2.0","Corrección: en las pilas de Inicio cada tarjeta mide lo que su contenido, así «Para hoy» con pocas cosas ya no deja un hueco vacío; la pila se ajusta al pasar de una a otra."],
  ["1.32.1.0","Inicio: «Para hoy» y «Cómo va» también en una pila de tarjetas. Si tienes cosas pendientes sale primero «Para hoy»; si no, «Cómo va»."],
  ["1.32.0.0","Inicio con tarjetas apiladas, como los widgets: «Este mes» (ritmo de gasto, en qué se va el dinero y lo que queda por pagar en cargos fijos), «Patrimonio» (evolución y desglose) y «De tus extractos». Se pasa de una a otra deslizando en horizontal o con ‹ › y los puntos; cada pila recuerda la tarjeta que dejaste. Inicio ocupa menos y se lee de un vistazo."],
  ["1.31.0.0","Lo que se aprende de tus extractos y comentarios. Comentarios propuestos: un movimiento con el mismo nombre e importe que otros a los que ya pusiste comentario (un recibo de PayPal de 2,99 € que siempre es «Apple Services») aparece en Movimientos › Revisión para aceptarlo o descartarlo, uno a uno o todos a la vez, y en su ficha con el botón «Usar …». Recurrentes: cada cargo lleva el nombre del servicio real que dicen tus comentarios («Apple Services», vía PayPal) y se agrupan por servicio, con lo que te cuesta al mes y al año. Informes: «Hábitos», lo que repites varias veces al mes, cuánto cada vez y lo que ahorrarías al año con dos veces menos; y «Tu inflación», lo que te cuesta cada compra en tus comercios habituales frente a hace un año. Patrimonio: «Comisiones e intereses» del año (intereses, dividendos, cashback y comisiones). Inicio: lo que te queda por pagar este mes en cargos fijos y el siguiente. Inicio: «De tus extractos», un mosaico con lo más destacado de todo esto."],
@@ -6525,14 +6524,13 @@ function bindPilas(){ const I=(S.pilaI=S.pilaI||{}), red=matchMedia("(prefers-re
   document.querySelectorAll("[data-pila]").forEach(p=>{ const id=p.dataset.pila, tr=p.querySelector(".pila-track"), sl=[...tr.children], n=sl.length;
     const dots=[...p.querySelectorAll(".pila-dot")], pv=p.querySelector("[data-pila-prev]"), nx=p.querySelector("[data-pila-next]");
     const paso=()=>n>1?sl[1].offsetLeft-sl[0].offsetLeft:1;
-    const alto=()=>{ const cs=getComputedStyle(tr), x=sl[I[id]||0]; if(x) tr.style.height=(x.offsetHeight+parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom))+"px"; };
-    const pinta=i=>{ I[id]=i; alto(); sl.forEach((s,j)=>{ s.inert=j!==i; }); dots.forEach((d,j)=>d.setAttribute("aria-current",j===i?"true":"false")); if(pv){ pv.disabled=i===0; nx.disabled=i===n-1; } };
+    const pinta=i=>{ I[id]=i; sl.forEach((s,j)=>{ s.inert=j!==i; }); dots.forEach((d,j)=>d.setAttribute("aria-current",j===i?"true":"false")); if(pv){ pv.disabled=i===0; nx.disabled=i===n-1; } };
     const ir=(i,suave)=>{ i=Math.max(0,Math.min(n-1,i)); tr.scrollTo({left:i*paso(),behavior:suave&&!red?"smooth":"instant"}); pinta(i); };
     let t=0; tr.addEventListener("scroll",()=>{ clearTimeout(t); t=setTimeout(()=>{ const i=Math.max(0,Math.min(n-1,Math.round(tr.scrollLeft/paso()))); if(i!==I[id]||sl[i].inert) pinta(i); },60); },{passive:true});
     if(pv){ pv.addEventListener("click",()=>ir((I[id]||0)-1,true)); nx.addEventListener("click",()=>ir((I[id]||0)+1,true)); dots.forEach((d,j)=>d.addEventListener("click",()=>ir(j,true)));
       p.querySelector(".pila-nav").addEventListener("keydown",e=>{ if(e.key==="ArrowLeft"||e.key==="ArrowRight"){ e.preventDefault(); ir((I[id]||0)+(e.key==="ArrowLeft"?-1:1),true); const b=p.querySelector(`.pila-dot[data-pila-i="${I[id]}"]`); if(b&&e.target.classList.contains("pila-dot")) b.focus(); } }); }
     // Al aparecer la vista o cambiar el ancho, vuelve a la tarjeta que estaba a la vista
-    if(window.ResizeObserver){ new ResizeObserver(()=>{ if(tr.clientWidth) tr.scrollTo({left:(I[id]||0)*paso(),behavior:"instant"}); }).observe(tr); const ro=new ResizeObserver(alto); sl.forEach(x=>ro.observe(x)); }
+    if(window.ResizeObserver) new ResizeObserver(()=>{ if(tr.clientWidth) tr.scrollTo({left:(I[id]||0)*paso(),behavior:"instant"}); }).observe(tr);
     ir(Math.min(I[id]||0,n-1),false); }); }
 /* Cargos fijos mensuales que aún no han pasado este mes (sin los marcados para quitar) */
 function porPagar(){ const hoy=today(), cm=thisMonth(), dh=+hoy.slice(8,10), Q=S.cfg.recQuitar||{}, fin=new Date(+cm.slice(0,4),+cm.slice(5),0).getDate();
