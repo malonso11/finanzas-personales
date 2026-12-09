@@ -1,7 +1,10 @@
-# Cada vez que cambia index.html en main (solo se suben las versiones que se comparten), publica esa versión en npm
-# y le pone su etiqueta (vX.Y.Z.W). Si esa versión ya está en npm, no hace nada.
+# Cada vez que cambia index.html en main (solo se suben las versiones que se comparten):
+#   1. crea la Release vX.Y.Z.W en GitHub, con lo que trae (de la CHANGELOG) y el index.html adjunto;
+#   2. publica esa misma versión en npm, que es lo que las apps leen para saber si hay versión nueva
+#      (claude.ai no deja a las apps leer GitHub directamente, pero sí cargar scripts de jsDelivr/npm).
+# Si la Release o la versión de npm ya existen, ese paso no hace nada. Se puede lanzar a mano (Actions › Run workflow).
 # Usa el secreto NPM_TOKEN del repositorio (Settings › Secrets and variables › Actions).
-name: Publicar en npm
+name: Publicar versión
 on:
   push:
     branches: [main]
@@ -9,8 +12,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+concurrency: publicar
 jobs:
-  npm:
+  publicar:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -24,18 +28,21 @@ jobs:
           node scripts/empaquetar.mjs
           echo "v=$(node -p "require('fs').readFileSync('index.html','utf8').match(/const APP_VERSION=\"([0-9.]+)\"/)[1]")" >> "$GITHUB_OUTPUT"
           echo "npm=$(node -p "require('./npm/package.json').version")" >> "$GITHUB_OUTPUT"
-      - name: ¿Ya está publicada?
+      - name: Release en GitHub
+        env:
+          GH_TOKEN: ${{ github.token }}
+          V: ${{ steps.pkg.outputs.v }}
+        run: |
+          if gh release view "v$V" >/dev/null 2>&1; then echo "La Release v$V ya existe"; exit 0; fi
+          PREV=$(gh release view --json tagName -q .tagName 2>/dev/null || true) node scripts/notas.mjs > notas.md
+          gh release create "v$V" index.html --target "$GITHUB_SHA" --title "Versión $V" --notes-file notas.md --latest
+      - name: ¿Ya está en npm?
         id: ya
         run: |
           if npm view "@malonso11_/finanzas-personales@${{ steps.pkg.outputs.npm }}" version >/dev/null 2>&1; then echo "si=1" >> "$GITHUB_OUTPUT"; else echo "si=0" >> "$GITHUB_OUTPUT"; fi
-      - name: Publicar
+      - name: Publicar en npm
         if: steps.ya.outputs.si == '0'
         working-directory: npm
         run: npm publish --access public
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-      - name: Etiqueta de la versión
-        if: steps.ya.outputs.si == '0'
-        run: |
-          git tag "v${{ steps.pkg.outputs.v }}"
-          git push origin "v${{ steps.pkg.outputs.v }}"

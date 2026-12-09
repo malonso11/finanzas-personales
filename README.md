@@ -12,7 +12,7 @@ Es un único archivo, `index.html`. Cada persona tiene **su propia copia**, con 
 ```text
 Instala la app «Finanzas personales» como artifact nuevo de claude.ai.
 
-- Descarga https://raw.githubusercontent.com/malonso11/finanzas-personales/main/index.html
+- Descarga el archivo de la última Release: https://github.com/malonso11/finanzas-personales/releases/latest/download/index.html
 - Publícalo como artifact tal cual: es un único archivo autocontenido de 1,5 MB; no lo reescribas, reformatees ni «mejores».
 - Declara exactamente estas funciones (capabilities):
   {"artifact":{},"assets":{},"db":{},"downloads":{},"mcp":{"servers":[{"server":"Alpha Vantage MCP Server","tools":["GLOBAL_QUOTE","SYMBOL_SEARCH"]},{"server":"Google Drive","tools":["create_file","trash_file"]},{"server":"Google Calendar","tools":["list_calendars","list_events","create_event","update_event","delete_event"]}]},"sample":{"images":true},"user":{}}
@@ -24,7 +24,7 @@ Instala la app «Finanzas personales» como artifact nuevo de claude.ai.
 
 ## Actualizarla
 
-La app comprueba sola, al abrirla, si hay una versión nueva. Si la hay, te avisa arriba con lo que trae y la instalas con **«Actualizar»**: el código nuevo se publica encima de tu artifact y tus datos no se tocan. También puedes buscarla a mano en *Ajustes › Copias y ayuda › Versión y actualizaciones*.
+Cada versión publicada está en [Releases](https://github.com/malonso11/finanzas-personales/releases), con lo que trae. La app comprueba sola, al abrirla, si hay una versión nueva. Si la hay, te avisa arriba con lo que trae y la instalas con **«Actualizar»**: el código nuevo se publica encima de tu artifact y tus datos no se tocan. También puedes buscarla a mano en *Ajustes › Copias y ayuda › Versión y actualizaciones*.
 
 Si una versión necesita un permiso de Claude que tu app aún no tiene, la propia app te da el texto para pedírsela a Claude Code.
 
@@ -42,4 +42,7 @@ Se conectan en claude.ai › Ajustes › Conectores. La app explica los pasos en
 
 ## Para quien la mantiene
 
-Cada versión que se comparte se sube a `main`. Al cambiar `index.html`, GitHub Actions la publica en npm (`@malonso11_/finanzas-personales`), que es de donde cada copia comprueba si hay versión nueva (claude.ai deja cargar código de jsDelivr, pero no descargar archivos de GitHub), y le pone la etiqueta `vX.Y.Z.W`.
+Cada versión que se comparte se sube a `main`. Al cambiar `index.html`, GitHub Actions (`.github/workflows/publicar.yml`):
+
+1. crea la Release `vX.Y.Z.W`, con lo que trae (sacado de la CHANGELOG de la app) y el `index.html` adjunto;
+2. publica la misma versión en npm (`@malonso11_/finanzas-personales`). Las apps leen ahí si hay versión nueva porque claude.ai les deja cargar código de jsDelivr, pero no leer GitHub. Solo llega a npm lo que tiene Release.
