@@ -1,0 +1,15 @@
+{
+  "name": "@malonso11_/finanzas-personales",
+  "version": "0.0.0",
+  "description": "Finanzas personales: app para claude.ai. Este paquete solo sirve para que cada copia de la app compruebe si hay versión nueva y se actualice.",
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/malonso11/finanzas-personales.git"
+  },
+  "files": [
+    "ultima.js",
+    "app.js",
+    "index.html"
+  ]
+}

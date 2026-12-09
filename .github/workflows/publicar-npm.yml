@@ -1,0 +1,24 @@
+# Al subir una etiqueta de versión (por ejemplo v1.30.0.0), publica esa versión en npm.
+# Usa el secreto NPM_TOKEN del repositorio (Settings › Secrets and variables › Actions).
+name: Publicar en npm
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: read
+jobs:
+  npm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+      - name: Preparar el paquete
+        run: node scripts/empaquetar.mjs "$GITHUB_REF_NAME"
+      - name: Publicar
+        working-directory: npm
+        run: npm publish --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
