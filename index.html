@@ -1,5 +1,5 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><!--
-  Finanzas personales v1.32.3.0
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><!--
+  Finanzas personales v1.41.2.0
 
   Para publicarla como artifact de claude.ai, publícala tal cual (sin cambiar el código) declarando estas funciones (capabilities):
   {"artifact":{},"assets":{},"db":{},"downloads":{},"mcp":{"servers":[{"server":"Alpha Vantage MCP Server","tools":["GLOBAL_QUOTE","SYMBOL_SEARCH"]},{"server":"Google Drive","tools":["create_file","trash_file"]},{"server":"Google Calendar","tools":["list_calendars","list_events","create_event","update_event","delete_event"]}]},"sample":{"images":true},"user":{}}
@@ -7,6 +7,7 @@
 
   Abierta de otra forma (en un navegador, sin artifact) no hace falta nada: guarda los datos en ese navegador y oculta lo que depende de Claude.
 -->
+
 
 <title>Finanzas Personales</title>
 <script id="pref-js">
@@ -1533,6 +1534,7 @@ label.drop .sub{display:none}
 .nov{margin:var(--s4) 0 var(--s2)}
 .nov h3,.nov-hist{margin:0 0 var(--s1)}
 .nov-hist{margin-top:var(--s4)}
+.pv-l{list-style:none;margin:var(--s3) 0;padding:0;display:grid;gap:var(--s4)}.pv-l li{display:flex;gap:var(--s3);align-items:flex-start}.pv-l li>i{color:var(--muted);width:1.25em;text-align:center;margin-top:.2em}.pv-l b{display:block}
 .nov-l{list-style:none;margin:var(--s3) 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:var(--s3)}
 .nov-i{display:flex;gap:var(--s3);padding:var(--s3) var(--s4);border-radius:var(--r-lg);background:var(--surface);box-shadow:var(--shadow-sm)}
 .nov-ic{color:var(--accent);font-size:18px;width:22px;text-align:center;margin-top:2px;flex:none}
@@ -1601,6 +1603,20 @@ details.tblfold[open]>summary{margin-bottom:8px}
 .i-ic{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;border:1.3px solid currentColor;font:italic 700 10.5px/1 Georgia,serif}
 .ini-sub{display:flex;flex-direction:column;gap:10px;min-width:0}
 .pat-card{display:flex;flex-direction:column;gap:8px}
+.dg-graf{display:flex;flex-direction:column;gap:var(--s3);margin-top:var(--s2)}
+.dg-bar{display:flex;height:var(--s3);border-radius:var(--r-capsule);overflow:hidden;background:var(--surface-2)}
+.dg-seg{display:block;height:100%;border-inline-end:2px solid var(--surface)}
+.dg-seg:last-child{border-inline-end:0}
+.dg-leg{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s3);font-size:12.5px;color:var(--muted)}
+.dg-leg b{color:var(--fg);font-weight:500;font-variant-numeric:tabular-nums}
+.dg-leg .sw{display:inline-block;width:var(--s2);height:var(--s2);border-radius:var(--r-capsule);margin-inline-end:var(--s1)}
+.dg-col{display:flex;flex-direction:column;gap:var(--s1)}
+.dg-pista{position:relative;height:var(--s3);border-radius:var(--r-capsule);background:var(--surface-2);overflow:hidden}
+.dg-zona{position:absolute;top:0;bottom:0;left:50%;right:0;background:color-mix(in srgb,var(--ok) 25%,var(--surface-2))}
+.dg-nivel{position:absolute;top:0;bottom:0;left:0;border-radius:var(--r-capsule)}
+.dg-nivel.bad{background:var(--bad)}.dg-nivel.ok{background:var(--ok)}
+.dg-esc{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.dg-tit{font-size:12.5px;color:var(--muted)}
 .pat-hero{font-variant-numeric:tabular-nums;line-height:1.1}
 .spark{width:100%;height:64px;display:block;overflow:visible}
 .spark-w{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:var(--s2);margin-block:var(--s2)}
@@ -1705,6 +1721,14 @@ details.tblfold[open]>summary{margin-bottom:8px}
 .side-foot .fresh b{color:var(--side-fg);font-weight:500;font-variant-numeric:tabular-nums}
 .side-foot .status{display:flex;align-items:flex-start;gap:6px}
 .side-foot .status .dot{margin-top:5px}
+.side-foot .goo{display:flex;flex-direction:column;gap:var(--s1);padding-top:var(--s2);border-top:1px solid var(--side-line)}
+.side-foot .goo[hidden]{display:none}
+.side-foot .goo .gl{display:flex;align-items:flex-start;gap:var(--s2);color:var(--side-fg)}
+.side-foot .goo .gl i{margin-top:2px}
+.side-foot .goo small{display:block;color:var(--side-muted);font-size:var(--fs-xs)}
+.side-foot .goo .gb{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.side-foot .goo .btn{background:var(--side-hover);color:var(--side-fg)}
+.side .nav.side-upd{flex:none;overflow:visible}
 #tab-fab{cursor:pointer}
 /* Hojas que escribe la app */
 #drawer-root .drawer>.row.dr-head{flex-wrap:nowrap;align-items:center}
@@ -2317,7 +2341,8 @@ label.f.chk-row{flex-direction:row;align-items:flex-start;gap:10px}
     <div class="brand app-id"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lgA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7D8F45"/><stop offset="1" stop-color="#57652F"/></linearGradient><linearGradient id="lgAh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><path d="M32 2c16.5 0 22.6 0 26.3 3.7S62 15.5 62 32s0 22.6-3.7 26.3S48.5 62 32 62 9.4 62 5.7 58.3 2 48.5 2 32 2 9.4 5.7 5.7 15.5 2 32 2z" fill="url(#lgA)"/><path d="M32 2c16.5 0 22.6 0 26.3 3.7S62 15.5 62 32H2C2 15.5 2 9.4 5.7 5.7S15.5 2 32 2z" fill="url(#lgAh)"/><rect x="15" y="34" width="8" height="15" rx="4" fill="#fff" fill-opacity=".55"/><rect x="28" y="26" width="8" height="23" rx="4" fill="#fff" fill-opacity=".8"/><rect x="41" y="16" width="8" height="33" rx="4" fill="#fff"/></svg><b>Finanzas personales</b></div>
     <button type="button" class="ver" id="ver-btn" title="Ver el historial de cambios" aria-label="Versión y novedades">v<span id="app-ver"></span></button>
     <nav class="nav" aria-label="Secciones"><button type="button" id="db-add" class="nav-add" aria-haspopup="dialog"><i class="fa-solid fa-plus" aria-hidden="true"></i>Añadir</button><button type="button" data-ir="s-inicio"><i class="fa-solid fa-house" aria-hidden="true"></i>Inicio</button><button type="button" data-ir="s-movimientos"><i class="fa-solid fa-list" aria-hidden="true"></i>Movimientos<span class="badge" id="rev-badge" hidden></span></button><button type="button" data-ir="s-mes"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i>Este mes</button><button type="button" data-ir="s-analisis"><i class="fa-solid fa-chart-column" aria-hidden="true"></i>Análisis</button><button type="button" data-ir="s-patrimonio"><i class="fa-solid fa-wallet" aria-hidden="true"></i>Patrimonio</button><button type="button" data-ir="s-ajustes"><i class="fa-solid fa-gear" aria-hidden="true"></i>Ajustes</button><div class="grp">Preferencias</div><button type="button" data-abrir-hoja="apariencia"><i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i>Apariencia</button></nav>
-    <div class="side-foot"><div class="fresh" id="fresh"></div><div class="status"><span class="dot" id="st-dot"></span><span id="st-txt"></span></div></div>
+    <div class="side-foot"><div class="fresh" id="fresh"></div><div class="goo" id="goo" hidden></div><div class="status"><span class="dot" id="st-dot"></span><span id="st-txt"></span></div></div>
+    <div class="nav side-upd" id="side-upd" hidden><button type="button" data-upd="buscar"><i class="fa-solid fa-rotate" aria-hidden="true"></i>Buscar actualización</button></div>
   </aside>
   <nav class="tabbar" id="tabbar" aria-label="Secciones principales"><button type="button" data-ir="s-inicio"><i class="fa-solid fa-house" aria-hidden="true"></i>Inicio</button><button type="button" data-ir="s-movimientos"><i class="fa-solid fa-list" aria-hidden="true"></i>Movimientos</button><button type="button" data-ir="s-mes"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i>Este mes</button><button type="button" data-ir="s-analisis"><i class="fa-solid fa-chart-column" aria-hidden="true"></i>Análisis</button><button type="button" class="fab" id="tab-fab" aria-haspopup="dialog"><i class="fa-solid fa-circle-plus" aria-hidden="true"></i>Añadir</button></nav>
   <div data-pestanas-ocultas hidden><button type="button" data-ir="s-patrimonio"><i class="fa-solid fa-wallet" aria-hidden="true"></i>Patrimonio</button><button type="button" data-ir="s-ajustes"><i class="fa-solid fa-gear" aria-hidden="true"></i>Ajustes</button></div>
@@ -3368,8 +3393,24 @@ const CONDICIONES_APP=()=>["- Es un único index.html autocontenido (CSS, JS y f
 const PROMPT_APP=()=>["Instala la app «Finanzas personales» como artifact nuevo de claude.ai.","","- Descarga el archivo de la última Release: "+REPO_URL+"/releases/latest/download/index.html","- Publícalo como artifact tal cual: es un único archivo autocontenido de 1,5 MB; no lo reescribas, reformatees ni «mejores».","- Declara exactamente estas funciones (capabilities):","  "+JSON.stringify(CAPACIDADES),"- Al terminar, dame el enlace del artifact, la versión, el tamaño y el sha256 del archivo publicado.","- Escríbeme en español de España."].join("\n");
 const CLAUDE_MD=()=>["# Finanzas personales v"+APP_VERSION,"","App de finanzas personales en un solo archivo: `index.html`. Se usa publicada como artifact de claude.ai.","","## Publicarla y mantenerla",""].concat(CONDICIONES_APP(),["","## Fuera de Claude","","Abierto en un navegador, `index.html` funciona sin nada más: guarda los datos en ese navegador y oculta lo que depende de Claude (clasificar y leer capturas, tickets, cotizaciones y Google Drive).",""]).join("\n");
 const APP_LIMPIA=()=>FUENTE_APP.replace(/^<!doctype html>/,m=>m+"\n"+AVISO_ARTIFACT()).replace(/\/\*personal:(\[\]|\{\}|"")\*\/[\s\S]*?\/\*\/personal\*\//g,"$1");
-const APP_VERSION="1.32.3.0";
+const APP_VERSION="1.41.2.0";
 const CHANGELOG=[
+ ["1.41.2.0","Financiaciones: cada compra aplazada tiene ahora su descripción (por ejemplo «iPhone 17»), que se puede escribir y cambiar al aplazarla o al editarla. Esa descripción es el nombre en la leyenda del gráfico de cuotas y en la tarjeta «Deudas» de Inicio; en una financiación de cuotas fijas se usa lo que escribiste en «Qué compraste»."],
+ ["1.41.1.0","Financiaciones: botón «Editar» en cada compra aplazada de la ficha de la tarjeta, para cambiar sus plazos o su cuota sin quitarla y volver a ponerla."],
+ ["1.41.0.0","Inicio › Desglose: la tarjeta ahora lleva dos gráficos. Una barra con el reparto del patrimonio entre efectivo, a plazo e inversiones (con su leyenda de importe y porcentaje) y un medidor del colchón de 0 a 6 meses de gasto, con la franja recomendada de 3 a 6 meses marcada y el estado en texto e icono."],
+ ["1.40.0.0","Nuevo: estado de Google en el menú lateral, junto a las fechas de los últimos movimientos. Dice con icono y texto si Google Drive (copias) y Google Calendar (gastos previstos) están conectados y con permiso, mira solo lo que usas al abrir la app, y tiene los botones «Comprobar» y, si falla, «Reconectar» (abre los conectores de claude.ai y vuelve a comprobar al regresar). Solo lo ve el propietario del artefacto."],
+ ["1.39.2.0","Financiaciones: gráfico de las cuotas que te quedan por pagar, mes a mes y por compra, en la tarjeta «Deudas» de Inicio y en la vista Financiaciones."],
+ ["1.39.1.0","Inicio: tarjeta «Deudas» en la pila de Patrimonio (deuda viva, cuotas del mes y cuándo acaba la próxima financiación) y tarjeta «Cobros por aclarar» en la pila «De tus extractos» cuando hay preguntas de financiaciones o recibos de tarjeta que no cuadran."],
+ ["1.39.0.1","Financiaciones: títulos de las fichas en el orden correcto para lectores de pantalla y cabeceras de las columnas de acciones con nombre."],
+ ["1.39.0.0","Financiaciones (Patrimonio › Financiaciones): tarjetas de crédito y compras financiadas como deuda, no como cuentas. Cada una tiene su ficha con lo pendiente, la cuota y la última cuota; la deuda viva resta del patrimonio. El extracto Excel de la tarjeta se importa dentro de su ficha (también si lo sueltas en el importador normal) y cada recibo se desglosa en compras y cuotas de aplazados, con aviso si no cuadra. En «Por revisar» la app pregunta por los cobros de entidades financieras sin ficha y por los recibos que no cuadran."],
+ ["1.38.0.1","«Buscar actualización» está ahora abajo del todo del menú lateral, para comprobar en cualquier momento si hay una versión nueva. Sigue también en Ajustes › Copias y ayuda › Versión y actualizaciones."],
+ ["1.38.0.0","Pagos en efectivo. En «Añadir movimiento», la cuenta «Efectivo (no toca ningún saldo)» apunta un gasto o ingreso en metálico con su categoría, sin cambiar el saldo de tus cuentas. La primera vez se crea la cuenta «Efectivo», que no cuenta en el patrimonio, el colchón ni los avisos de extractos. Si el dinero salió de un cajero, la retirada ya cuenta como gasto en «Cajeros»: para no contarlo dos veces, cámbiala a «Movimientos excluidos»."],
+ ["1.37.0.0","Cualquier cuenta puede marcarse como «Inversión a largo plazo» (un depósito, un seguro de ahorro…) en Cuentas y reglas: su saldo se suma a la capa de inversión a largo plazo del patrimonio, no a las cuentas ni al colchón. Manual: nuevo apartado «Planes de pensiones e inversión a largo plazo», con qué hacer cuando aportas, qué hace y qué no hace importar los movimientos del plan, y cómo marcar otras inversiones no líquidas."],
+ ["1.36.0.0","Inversión líquida y a largo plazo. Los planes de pensiones se separan de los fondos y ETF como inversión a largo plazo (no líquida): capa propia en el gráfico de evolución del patrimonio y en el desglose de Inicio, y el KPI de Inversiones muestra las dos cifras. El colchón sigue contando solo lo líquido. En Inicio, las tarjetas que no dependen del selector Este mes / Este año dicen su periodo: Patrimonio «hoy» y el gasto más repetido «últimos N meses»."],
+ ["1.35.1.0","Patrimonio › Evolución del patrimonio: los planes de pensiones suman ahora en la capa «Inversiones» del gráfico, en vez de salir como una cuenta aparte. El total no cambia."],
+ ["1.35.0.0","Comisiones e intereses del año en Inicio, como primera tarjeta de «De tus extractos»: el balance de lo que te han pagado los bancos (intereses, dividendos, cashback) menos lo que te han cobrado en comisiones, con el desglose debajo. «Ver» lleva al detalle en Patrimonio."],
+ ["1.34.0.0","Aviso «Dónde están tus datos» al abrir la app: explica que se guardan en la base de datos de este artefacto, en los servidores de Anthropic (claude.ai), que los ves desde cualquier dispositivo con tu cuenta y que quien pueda abrir el artefacto puede leerlos. Sale a los usuarios nuevos tras la configuración inicial y a los actuales al abrir; «Entendido» lo cierra hasta la próxima vez y «No mostrar más» no vuelve a salir. Se puede volver a ver en Ayuda y copias."],
+ ["1.33.0.0","Planes de pensiones como inversión. En Cuentas y reglas, al editar una cuenta, puedes indicar que es un plan de pensiones: sus participaciones, el valor liquidativo y su fecha, y lo aportado. Su valor es participaciones × valor liquidativo y cuenta como inversión, no como efectivo ni «A plazo»: en Inicio › Patrimonio, en el gráfico (capa de inversiones) y en Patrimonio, con su tarjeta (valor, rendimiento frente a lo aportado, participaciones) y el botón «Actualizar valor» para apuntar el valor liquidativo que veas en tu banco. Avisa si el valor tiene más de un mes. No cuenta en el colchón."],
  ["1.32.3.0","Inicio sin «Para hoy» (y sin el botón «Hacer el repaso»): la primera tarjeta es «Cómo va». Las tarjetas de una pila vuelven a medir todas lo mismo, para que no cambie de tamaño al pasar de una a otra."],
  ["1.32.2.0","Corrección: en las pilas de Inicio cada tarjeta mide lo que su contenido, así «Para hoy» con pocas cosas ya no deja un hueco vacío; la pila se ajusta al pasar de una a otra."],
  ["1.32.1.0","Inicio: «Para hoy» y «Cómo va» también en una pila de tarjetas. Si tienes cosas pendientes sale primero «Para hoy»; si no, «Cómo va»."],
@@ -3581,7 +3622,7 @@ const CHANGELOG=[
  ["1.0.1.0","Diseño para iPhone: barra de pestañas inferior con «Más», movimientos agrupados por día, ficha como panel deslizante desde abajo, gráficos que se ajustan al ancho y tablas con la primera columna fija."],
  ["1.0.0.0","Reconstruida sobre la especificación del Excel maestro: cuentas ING y Trade Republic, taxonomía propia, diccionario de comercios, personas conocidas, correcciones de ING, ajustes de mes y de flujo, partir filas, cadena de saldos, estado de meses, Resumen, Ahorro, Patrimonio con ETF y límites por categoría. Importa el Excel maestro, los extractos XLS/CSV y PDF (con Claude)."],
  ["0.1.0.0","Extractos con categorización automática y límites por categoría."]];
-document.getElementById("app-ver").textContent=APP_VERSION; { const fv=document.getElementById("foot-ver"); if(fv) fv.textContent=APP_VERSION; }
+document.getElementById("app-ver").textContent=APP_VERSION; { const su=document.getElementById("side-upd"); if(su) su.hidden=!window.claude; } { const fv=document.getElementById("foot-ver"); if(fv) fv.textContent=APP_VERSION; }
 
 /* =================== DOMINIO: TAXONOMÍA Y REGLAS POR DEFECTO (spec §3–§5) =================== */
 const PAL={azul:"var(--c-azul)",naranja:"var(--c-naranja)",aqua:"var(--c-aqua)",amarillo:"var(--c-amarillo)",magenta:"var(--c-magenta)",verde:"var(--c-verde)",violeta:"var(--c-violeta)",gris:"var(--c-gris)",rojo:"var(--c-rojo)",coral:"var(--c-coral)",burdeos:"var(--c-burdeos)",rosa:"var(--c-rosa)",fucsia:"var(--c-fucsia)",morado:"var(--c-morado)",lavanda:"var(--c-lavanda)",indigo:"var(--c-indigo)",marino:"var(--c-marino)",cielo:"var(--c-cielo)",cian:"var(--c-cian)",turquesa:"var(--c-turquesa)",menta:"var(--c-menta)",esmeralda:"var(--c-esmeralda)",lima:"var(--c-lima)",oliva:"var(--c-oliva)",mostaza:"var(--c-mostaza)",ambar:"var(--c-ambar)",terracota:"var(--c-terracota)",marron:"var(--c-marron)",pizarra:"var(--c-pizarra)",carbon:"var(--c-carbon)"};
@@ -4012,7 +4053,13 @@ function C(){
 const AGG0={ing:0,gas:0,aho:0,neto:0,G:{},I:{},otrosG:0,otrosI:0,n:0,xg:0,xn:0};
 const aggOf=m=>C().agg[m]||AGG0;
 // Valor que el usuario fija a mano para una cuenta sin extractos con saldo (un plan, un fondo…): {f, saldo}; cuenta desde esa fecha si no hay un saldo más reciente
-const accValor=id=>{ const v=(accById(id)||{}).valor; return v&&v.f&&Number.isFinite(+v.saldo)?{f:v.f,saldo:+v.saldo}:null; };
+// Plan de pensiones o fondo sin cotización: participaciones × valor liquidativo apuntado a mano. Su valor es el de la cuenta y cuenta como inversión, no como efectivo
+const accPP=a=>a&&a.pp&&+a.pp.u>0&&+a.pp.vl>0&&a.pp.f?a.pp:null;
+// 1.37 · Inversión a largo plazo (no líquida): los planes de pensiones y las cuentas marcadas a mano (depósitos, seguros de ahorro…)
+const accLP=a=>!!(a&&(accPP(a)||a.lp));
+function ppLista(){ return ACCS().map(a=>{ const p=accPP(a); if(!p) return null; const valor=Math.round(p.u*p.vl*100)/100, aport=+p.aport>0?+p.aport:null;
+  return {a,p,valor,aport,plus:aport!=null?valor-aport:null,age:daysBetween(p.f,today())}; }).filter(Boolean); }
+const accValor=id=>{ const a0=accById(id)||{}, pp=accPP(a0); if(pp) return {f:pp.f,saldo:Math.round(pp.u*pp.vl*100)/100}; const v=a0.valor; return v&&v.f&&Number.isFinite(+v.saldo)?{f:v.f,saldo:+v.saldo}:null; };
 function lastSaldo(acc){ const c=C(), L=c.byAcc[acc]||[], v=accValor(acc); let best=null; for(let i=L.length-1;i>=0&&!best;i--){ if(L[i].saldo!=null) best={saldo:L[i].saldo,f:L[i].f}; else if(c.calc.has(L[i].id)) best={saldo:c.calc.get(L[i].id),f:L[i].f,calc:true}; } return v&&(!best||v.f>=best.f)?{saldo:v.saldo,f:v.f,valor:true}:best; }
 // Saldo de una fila para mostrar: el real o, si es un movimiento a mano, el calculado (marcado como provisional)
 function saldoHTML(r,long){ if(r.saldo!=null) return eur(r.saldo); const v=C().calc.get(r.id); if(v==null) return eur(null);
@@ -4074,7 +4121,7 @@ function etfStats(asOf){
 const STALE_DAYS=35;
 const accInactiva=id=>!!(accById(id)||{}).inactiva;
 // Cuentas de las que no se esperan extractos (cerradas o huchas, que se alimentan del extracto de su cuenta principal): no avisan de que toca importar
-const sinExtracto=a=>!!(a&&(a.inactiva||a.huchaDe)), accSinExtracto=id=>sinExtracto(accById(id));
+const sinExtracto=a=>!!(a&&(a.inactiva||a.huchaDe||a.efectivo)), accSinExtracto=id=>sinExtracto(accById(id));
 // Asiento de apertura: el saldo que tenía la cuenta antes del primer movimiento importado
 const OPEN_SUB="Saldo inicial";
 function openingFor(id){ const L=C().byAcc[id]||[]; if(!L.length||L.some(r=>r.sub===OPEN_SUB)) return null; const f=L[0]; if(f.saldo==null) return null; const v=Math.round((f.saldo-f.imp)*100)/100; return Math.abs(v)<0.005?null:{f:f.f,v}; }
@@ -4104,12 +4151,13 @@ function freshness(){
   return out;
 }
 function renderFresh(){
+  try{ renderGoo(); }catch(_){}
   const el=document.getElementById("fresh"); if(!el) return;
   const F=freshness(), parts=ACCS().map(a=>a.id).filter(a=>F[a]&&!accSinExtracto(a)).map(a=>`<span class="${F[a].days>STALE_DAYS?"old":""}" title="Último movimiento de ${esc(accName(a))}: hace ${F[a].days} días">${esc(accShort(a))} <b>${fdate(F[a].last)}</b></span>`);
   el.innerHTML=parts.length?`<span>Movimientos hasta</span>${parts.join("")}`:"";
 }
-function patrimonio(){ const accs=ACCS().map(a=>({a,last:lastSaldo(a.id)})), e=etfStats(); return {accs,etf:e,total:accs.reduce((t,x)=>t+(x.last?.saldo||0),0)+(e.valor||0)}; }
-const patParts=P=>P.accs.map(x=>({n:"Efectivo "+x.a.name,v:x.last?.saldo||0,c:accColor(x.a.id)})).concat([{n:"Inversión",v:P.etf.valor||0,c:PAL.verde}]);
+function patrimonio(){ const accs=ACCS().filter(a=>!a.efectivo).map(a=>({a,last:lastSaldo(a.id)})), e=etfStats(); return {accs,etf:e,total:accs.reduce((t,x)=>t+(x.last?.saldo||0),0)+(e.valor||0)}; }
+const patParts=P=>P.accs.filter(x=>!accLP(x.a)).map(x=>({n:"Efectivo "+x.a.name,v:x.last?.saldo||0,c:accColor(x.a.id)})).concat([{n:"Inversión líquida",v:P.etf.valor||0,c:PAL.verde},{n:"Inversión a largo plazo",v:P.accs.filter(x=>accLP(x.a)).reduce((t,x)=>t+(x.last?.saldo||0),0),c:PAL.oliva}].filter(x=>x.v>0.005));
 function years(){ const ys=new Set(C().months.map(m=>m.slice(0,4))); ys.add(thisMonth().slice(0,4)); return [...ys].sort(); }
 function periodMonths(full){
   const ms=C().months; if(!ms.length) return [];
@@ -4574,9 +4622,9 @@ function reviewData(){
   const etf=etfStats();
   const months=c.months, pend=months.filter(m=>(S.cfg.monthStatus[m]||"Parcial")!=="Completo");
   const recAlerts=recurrentes().map(x=>({x,up:!!(x.cambio&&x.cambio.a>x.cambio.de)})).filter(({x,up})=>(up&&!dis["rec|"+x.k+"|"+x.lastId])||(!up&&x.nuevo&&!dis["recn|"+x.k]));
-  const dups=handDups();
-  return {dups,recAlerts,breaks,breaksOk,unknownMerchants,transfers,unknownTypes,refunds,unknownCats,obs,overrides,etf,pend,halfPairs,
-    total:dups.length+recAlerts.length+halfPairs.length+breaks.length+Object.keys(unknownMerchants).length+transfers.length+unknownTypes.length+refunds.length+unknownCats.length+obs.length};
+  const dups=handDups(), fin=finPreguntas();
+  return {dups,fin,recAlerts,breaks,breaksOk,unknownMerchants,transfers,unknownTypes,refunds,unknownCats,obs,overrides,etf,pend,halfPairs,
+    total:fin.length+dups.length+recAlerts.length+halfPairs.length+breaks.length+Object.keys(unknownMerchants).length+transfers.length+unknownTypes.length+refunds.length+unknownCats.length+obs.length};
 }
 
 /* =================== GRÁFICOS =================== */
@@ -4734,9 +4782,15 @@ const MAN=[
  {id:"prevision",t:"Calendario y ritmo",ic:"calendar-days",mini:"prevision",txt:`<p><b>Este mes › Calendario</b> es un calendario con los cargos e ingresos fijos que vienen y el dinero que tendrás, en vista de agenda, semana, mes, trimestre o año.</p><ul><li>${mmIc("ok","circle-check")}<b>Pagado o recibido</b>: ya está en tus movimientos. Los días pasados llevan borde discontinuo y su importe en gris: es lo real.</li><li>${mmIc("warn","circle-exclamation")}<b>Pendiente</b>: tocaba en el último mes y no ha llegado. Pasa a hoy y sigue contando. Si llega tarde, se marca solo; si no, en su ficha: «Ya está pagado» (o «cobrado») o «No llegará este mes».</li><li>${mmIc("info","clock")}<b>Previsto</b>: lo que viene.</li></ul><p>En la vista <b>Mes</b>, con <b>«Colorear por gasto»</b> (encendido de serie), el calendario es también el de calor: cada día pasado se pinta de verde a rojo según lo que gastaste, con la cifra escrita, y desde hoy según lo previsto (cargos previstos más gasto variable previsto), marcado con «prev.».</p><p>Toca un previsto para cambiar su importe o su día, quitarlo solo esa vez («No llegará este mes») o quitarlo del todo. En el ordenador también puedes arrastrarlo a otro día. Lo quitado se recupera en «Previsiones quitadas», debajo del calendario. Con «Añadir previsión» apuntas una propia (una vez, cada mes o cada año).</p><p>En <b>Este mes › Ritmo</b>, el <b>ritmo de gasto</b> es el gráfico de Inicio con la línea de este mes alargada hasta fin de mes: lo real en línea continua y lo previsto (cargos previstos de cada día más tu gasto variable previsto) en discontinuo y más claro, con su margen sombreado. El gasto variable previsto mezcla tu ritmo de este mes, tus 3 meses anteriores y el mismo mes del año pasado; los pesos se ajustan comprobando qué habría acertado en tus meses pasados, y «¿Cómo se calcula?», bajo el gráfico, lo cuenta con tus cifras; «Cuánto acierta» da la tasa de acierto y el acierto real. El punto hueco del final es el gasto con el que acabarías el mes. Debajo, el gasto medio de cada día de la semana.</p><p>El botón <b>«Comparar con»</b>, en este gráfico y en el de Inicio, deja elegir hasta 3 comparaciones: la media de 3, 6 o 12 meses, el mes anterior o el mismo mes del año pasado. Los colores son fijos por posición (la primera en azul, la segunda en verde y la tercera en ámbar) y cada línea lleva su nombre en la leyenda; lo que elijas vale para las dos pantallas. Si tienes gastos extraordinarios, un interruptor decide si cuentan en las comparaciones.</p>`,ver:[{v:"prevision",sel:".cal-titulo|section.view .seg",et:"Muéstrame el calendario"},{v:"ritmo",sel:"#ch-prev",et:"Muéstrame el ritmo de gasto"}]},
  {id:"limites",t:"Límites",ic:"gauge",mini:"limites",txt:`<p><b>Este mes › Límites</b>: cuánto quieres gastar como máximo cada mes por categoría o subcategoría. Se mira un mes: el mes en curso, o el que elijas arriba («Volver a este mes» te devuelve). Las subcategorías con límite propio salen siempre; «Poner límites por subcategoría» muestra todas. Cada fila compara con lo gastado en el mes y con tu media de los tres meses anteriores; las que pasan del límite se marcan. En el mes en curso, si una categoría va camino de pasarse, se avisa con lo <b>previsto a fin de mes</b>: lo gastado, sus cargos previstos que faltan y su parte del gasto variable previsto (el mismo modelo que la previsión del mes; sumadas todas, dan esa previsión). La tarjeta de crédito tiene su propia categoría y su propio límite. Las devoluciones ligadas restan del gasto. Inicio usa tus límites en «En qué se va el dinero».</p><p>Arriba, en el mes en curso, los <b>avisos de gasto</b>: las categorías que, a estas alturas del mes, van por encima de lo que gastas normalmente hasta el mismo día (media de los 3 meses anteriores) y si el mes va camino de pasar tu gasto máximo para cumplir el objetivo de ahorro. Eliges desde qué porcentaje y desde cuántos euros avisar.</p><p>Primero las cifras del mes y después los avisos. En la tabla van primero las categorías con límite que tienen gasto, luego las que aún no (en gris), y las categorías sin límite se pliegan en una línea con «Ver y poner límite».</p>`,ver:[{v:"limites",sel:"section.view table",et:"Muéstrame los límites",no:"Los límites aparecen cuando hay movimientos."}]},
  {id:"patrimonio",t:"Patrimonio e inversiones",ic:"sack-dollar",mini:"patrimonio",txt:`<ul><li><b>Efectivo</b>: el saldo de la última fila de cada cuenta (más lo añadido a mano, con saldo calculado provisional).</li><li><b>Inversiones</b>: cada fondo o acción aparece solo por el ISIN de sus compras y ventas, con participaciones, aportado, precio medio, valor y plusvalía.</li><li><b>Precio</b>: «Actualizar cotizaciones» lo trae de Alpha Vantage (si tienes el conector; apartado <b>Conectores</b>), o lo escribes a mano. Cada precio queda en su historial.</li><li><b>Código en bolsa</b>: si falta, pulsa «Código» en la tarjeta del fondo y elige uno en euros (mejor Xetra, .DEX).</li><li><b>Marcar como vendida</b>: para una venta que cae en meses sin extractos.</li><li><b>Colchón</b>: cuántos meses de gasto cubre tu dinero líquido (recomendado, de 3 a 6).</li><li><b>Evolución del patrimonio</b> mes a mes y su composición.</li></ul><p>Cada fondo y cada producto con valor tiene «Actualizar precio» o «Actualizar valor»: abre una hoja con el campo, la fecha escrita con letra (por ejemplo, «lunes, 7 de diciembre de 2026») y enlaces para consultar el precio. Al guardar se cierra y la tarjeta se actualiza. El colchón dice con un icono y una frase si está por debajo, dentro o por encima de lo recomendado (de 3 a 6 meses de gasto).</p>`,ver:[{v:"patrimonio",sel:"#q-all|details[data-ayuda=av]",et:"Muéstrame las cotizaciones"}]},
- {id:"conectores",t:"Conectores: cotizaciones y Google Drive",ic:"plug",txt:`<p>Dos funciones opcionales usan conectores de claude.ai, que se activan en la configuración de claude.ai, no en la app. Si no están conectados, lo suyo no aparece.</p><div id="man-con-ayuda"></div><p><b>Comprobar la conexión</b>: debajo de los pasos de cada conector, el botón hace una consulta de prueba y dice si funciona o qué falla. Con Alpha Vantage busca un fondo de ejemplo (gasta 1 de tus 25 consultas del día); con Google Drive pide borrar un archivo que no existe: si Drive contesta que no lo encuentra, el conector y el permiso funcionan. No toca ningún archivo tuyo.</p>`,ver:[{v:"patrimonio",sel:"details[data-ayuda=av]",et:"Ayuda en Patrimonio"},{v:"ayuda",sel:"details[data-ayuda=gd]",et:"Ayuda en Copias y ayuda"}]},
+ {id:"financiaciones",t:"Financiaciones y tarjetas de crédito",ic:"credit-card",txt:`<p>En <b>Patrimonio › Financiaciones</b> están tus tarjetas de crédito y compras financiadas (Cetelem, préstamos…). <b>No son cuentas</b>: no suman al patrimonio, son <b>deuda</b> y lo que queda por pagar resta de él.</p><p><b>El gasto del mes es el recibo.</b> El cargo que pasa el banco cada mes (el de la tarjeta o la cuota) sigue contando como gasto el día que se cobra, así coincide con tu cuenta. Las compras a plazos cuentan cuota a cuota.</p><p><b>Crear una ficha.</b> Pulsa «Añadir financiación» o responde a la pregunta de «Por revisar»: cuando llega un cobro de una entidad financiera que la app no sabe de dónde viene, te pregunta qué es. En la ficha indicas el texto del cobro (una parte estable, como «CETELEM»), qué compraste y, si son cuotas fijas, el importe, el número de cuotas, la cuota y la fecha de la primera. Las cuotas pagadas se cuentan solas con los cobros.</p><p><b>Tarjeta de crédito.</b> Descarga de tu banco el Excel de movimientos de la tarjeta y pulsa «Importar extracto» en su ficha (si lo sueltas en «Importar extracto» de Movimientos, la app lo reconoce y lo lleva a la ficha). Cada recibo se compara con las compras del mes anterior y las cuotas de los aplazados: si no cuadra, lo verás en la ficha y en «Por revisar».</p><p><b>Compras aplazadas.</b> El extracto no dice qué compras aplazaste: pulsa «Aplazar» en la compra e indica los plazos y la cuota que ves en «Aplazados» de la app de tu banco. La primera cuota va en el recibo del mes siguiente a la compra.</p>`,ver:[{v:"financiaciones",sel:"#fin-nueva",et:"Muéstrame Financiaciones"}]},
+ {id:"largoplazo",t:"Planes de pensiones e inversión a largo plazo",ic:"lock",mini:"patrimonio",txt:`<p>Las inversiones se separan en dos: <b>líquida</b> (fondos y ETF que puedes vender en días) y <b>a largo plazo</b> (no líquida: planes de pensiones, depósitos a plazo, seguros de ahorro…). Las dos suman al patrimonio y salen por separado en el KPI de Inversiones, en el gráfico de evolución y en el desglose de Inicio. El <b>colchón</b> solo cuenta lo líquido.</p>
+<p><b>Dar de alta un plan de pensiones</b></p><ol><li>En <b>Ajustes › Cuentas y reglas</b>, crea una cuenta para el plan (o edita la que ya tengas).</li><li>Rellena sus datos de plan: <b>participaciones</b>, <b>valor liquidativo</b> y su fecha, y <b>total aportado</b>. Los copias de la app de tu banco, en la posición del plan (el aportado suele llamarse «Inversión»).</li></ol><p>Su valor es participaciones × valor liquidativo, y el rendimiento, ese valor menos lo aportado.</p>
+<p><b>Cuando aportas más dinero</b></p><p>Solo hace falta una cosa: en <b>Patrimonio</b>, en la tarjeta del plan, pulsa <b>«Actualizar valor»</b> y copia de tu banco el valor liquidativo con su fecha, las participaciones y el total aportado. De ahí salen el valor y el rendimiento.</p><p>Si el valor liquidativo tiene más de un mes, la tarjeta te avisa para que lo actualices.</p>
+<p><b>¿Y si importo los movimientos del plan?</b></p><p>Es opcional. Las aportaciones se guardan como <b>traspaso entre cuentas</b> (no son gasto) y te sirven para ver el historial, pero <b>no cambian</b> el valor ni lo aportado del plan: eso sale siempre de los datos que escribes en «Actualizar valor».</p><p>El extracto de la cuenta desde la que aportas se importa como siempre: la transferencia al plan sale como movimiento de esa cuenta.</p>
+<p><b>Otras inversiones no líquidas</b></p><ul><li><b>Otro plan de pensiones</b>: igual que arriba, con sus datos de plan.</li><li><b>Un depósito, un seguro de ahorro o similar</b>: en su cuenta, marca <b>«Inversión a largo plazo»</b>. Su saldo pasa a la capa de inversión a largo plazo y no cuenta en el colchón.</li><li><b>Una cuenta que no puedes rescatar cuando quieras, pero que no es inversión</b>: marca <b>«No es líquida»</b>. Sigue saliendo como cuenta, «a plazo», y no cuenta en el colchón.</li><li><b>Fondos y ETF</b>: no hace falta nada; se detectan solos por el ISIN de sus compras y cuentan como inversión líquida.</li></ul><p>La app no adivina si algo es a largo plazo: tienes que marcarlo tú.</p>`,ver:[{v:"patrimonio",sel:"[data-ppvl]",et:"Muéstrame «Actualizar valor»",no:"Aparece cuando tienes un plan de pensiones dado de alta."}]},
+ {id:"conectores",t:"Conectores: cotizaciones y Google Drive",ic:"plug",txt:`<p>Dos funciones opcionales usan conectores de claude.ai, que se activan en la configuración de claude.ai, no en la app. Si no están conectados, lo suyo no aparece.</p><div id="man-con-ayuda"></div><p><b>Comprobar la conexión</b>: debajo de los pasos de cada conector, el botón hace una consulta de prueba y dice si funciona o qué falla. Con Alpha Vantage busca un fondo de ejemplo (gasta 1 de tus 25 consultas del día); con Google Drive pide borrar un archivo que no existe: si Drive contesta que no lo encuentra, el conector y el permiso funcionan. No toca ningún archivo tuyo.</p><p><b>Estado en el menú lateral</b>: debajo de las fechas de los últimos movimientos, «Google conectado», «Google sin conectar» o «Google sin comprobar», con su icono. Si usas la copia automática en Drive o los gastos previstos en Calendar, se mira solo al abrir la app; si no, pulsa «Comprobar». Con «Reconectar» se abren los conectores de claude.ai y, al volver a la app, se vuelve a comprobar.</p>`,ver:[{v:"patrimonio",sel:"details[data-ayuda=av]",et:"Ayuda en Patrimonio"},{v:"ayuda",sel:"details[data-ayuda=gd]",et:"Ayuda en Copias y ayuda"}]},
  {id:"copias",t:"Copias de seguridad",ic:"cloud-arrow-up",mini:"copias",txt:`<p>En <b>Ajustes › Copias y ayuda › Exportar</b>:</p><ul><li><b>Copia completa</b>: descarga un .json con todos tus movimientos y ajustes (un .zip si tienes tickets, que también van dentro).</li><li><b>Restaurar copia</b>: carga una copia y sustituye todos los movimientos y reglas.</li><li><b>Guardar copia en Google Drive</b>: la deja en tu Mi unidad como .zip comprimido con la fecha. Cada copia nueva manda la anterior a la papelera de Drive (30 días para recuperarla).</li><li><b>Copia automática en Google Drive</b>: al abrir la app, si ha pasado el tiempo elegido (cada día, semana o mes), la hace sola.</li><li><b>Excel con todas las cuentas</b> y <b>CSV</b> de cada una, con mes y tipo de flujo calculados.</li></ul><p>Inicio te recuerda cuando hace tiempo que no haces una copia.</p>`,ver:[{v:"ayuda",h3:"Exportar",et:"Muéstrame las copias"}]},
- {id:"compartir",t:"Dar la app a otra persona",ic:"share-nodes",mini:"compartir",txt:`<p>En <b>Ajustes › Copias y ayuda</b> está el texto para instalar la app. La otra persona lo pega en Claude Code (claude.ai/code) y su Claude descarga la última versión publicada en <b>github.com/malonso11/finanzas-personales</b> y crea su propia app: vacía, sin tus datos ni tus listas, y con todas las funciones de Claude.</p><p>Su app se actualiza sola: al abrirla mira si hay una versión más reciente publicada y le ofrece instalarla con un botón, sin tocar sus datos. Solo llegan las versiones que se publican en GitHub, no todos los cambios de la tuya.</p>`,ver:[{v:"ayuda",sel:"#app-prompt",et:"Muéstrame el texto"}]},
+ {id:"compartir",t:"Dar la app a otra persona",ic:"share-nodes",mini:"compartir",txt:`<p>En <b>Ajustes › Copias y ayuda</b> está el texto para instalar la app. La otra persona lo pega en Claude Code (claude.ai/code) y su Claude descarga la última versión publicada en <b>github.com/malonso11/finanzas-personales</b> y crea su propia app: vacía, sin tus datos ni tus listas, y con todas las funciones de Claude.</p><p>Su app se actualiza sola: al abrirla mira si hay una versión más reciente publicada y le ofrece instalarla con un botón, sin tocar sus datos. Para comprobarlo en el momento, está <b>«Buscar actualización»</b> abajo del todo del menú lateral (y en Ajustes › Copias y ayuda). Solo llegan las versiones que se publican en GitHub, no todos los cambios de la tuya.</p>`,ver:[{v:"ayuda",sel:"#app-prompt",et:"Muéstrame el texto"}]},
  {id:"apariencia",t:"Apariencia",ic:"palette",txt:`<p>En <b>Ajustes</b>, el botón «Apariencia» (o en el menú, Preferencias › Apariencia) cambia cómo se ve la app en este navegador. De serie: colores Azul del sistema, barra inferior en el móvil y cristal Transparente con la transparencia al máximo. Puedes cambiar: tema claro, oscuro o automático; colores Manolet o neutros; color del menú; transparencia del cristal o reducirla; ancho del menú; en el móvil, menú lateral o barra inferior con las secciones que elijas; y la página al abrir en el móvil y en el ordenador.</p>`,ver:[{v:"reglas",sel:"[data-sub=__ui]",et:"Muéstrame Apariencia"}]},
  {id:"instalar",t:"En la pantalla de inicio del móvil",ic:"mobile-screen",txt:`<ol><li><b>iPhone o iPad</b>: abre la app en Safari, pulsa Compartir y elige «Añadir a pantalla de inicio».</li><li><b>Android</b>: abre la app en Chrome, menú ⋮ › «Añadir a pantalla de inicio».</li></ol><p>Se abre con un toque, como una app, con los mismos datos que en el ordenador.</p><p><b>Zoom</b>: puedes ampliar con dos dedos como en cualquier página, y la app se queda ampliada hasta que la reduzcas. Si prefieres que no se quede así, activa «Bloquear el zoom» en Ajustes › Copias y ayuda › Zoom: entonces pellizcar amplía solo mientras tienes los dedos en la pantalla y al soltar vuelve a su tamaño (zoom de vistazo). Se guarda en cada dispositivo.</p><p><b>Listas de una línea</b>: en el móvil, Recurrentes, Comercios y Comparar periodos enseñan cada fila en una línea con el nombre y el importe. Toca la fila o la flecha de la derecha para ver el resto; la flecha la vuelve a plegar.</p><p><b>Si la barra inferior se corta</b>: cuando Claude enseña su barra de arriba, empuja la app hacia abajo. La app mide lo que queda tapado y sube la barra inferior lo mismo. Si en tu móvil aun así se corta, en Ajustes › Copias y ayuda › Barra inferior está «Subir la barra inferior», que deja un margen fijo solo en ese dispositivo; ahí mismo se ve lo que ha medido la app.</p>`,ver:[{v:"ayuda",sel:".inst-panel",et:"Muéstramelo"}]},
  {id:"borrar",t:"Borrar datos y empezar de cero",ic:"trash-can",txt:`<ul><li><b>Borrar datos</b> (Copias y ayuda): borra los movimientos de un mes, un año o todo, de una cuenta o de todas. Antes de confirmar, el botón dice cuántos se borrarán.</li><li><b>Empezar de cero</b>: borra todo y vuelve a la guía inicial.</li></ul><p>Haz antes una copia completa: lo borrado no se puede recuperar sin ella.</p>`,ver:[{v:"ayuda",h3:"Borrar datos",et:"Muéstrame Borrar datos",no:"«Borrar datos» aparece cuando hay movimientos."}]},
@@ -4852,6 +4906,7 @@ function abreIpop(btn){
 document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest(".i-btn[data-ipop]"); if(!b) return; e.preventDefault(); e.stopPropagation(); abreIpop(b); },true);
 window.addEventListener("resize",()=>cierraIpop());
 window.addEventListener("scroll",()=>cierraIpop(),{passive:true});
+document.addEventListener("click",e=>{ if(e.target.closest&&e.target.closest("[data-privacidad]")) abrirPrivacidad(); });
 document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest("[data-irmanual]"); if(b){ e.preventDefault(); irManual(b.dataset.irmanual); } });
 
 // Coloca la gota de cada cápsula sobre su botón elegido y, si la cápsula se desliza, lo deja a la vista
@@ -4865,6 +4920,7 @@ window.addEventListener("resize",pideMedirSegs); document.addEventListener("togg
 function render(){
   if(S.mode!=="init"&&!S._lk&&S.rows.length){ S._lk=true; if(linkRefunds()){ invalidate(); commit(); } }
   if(S.mode!=="init"&&!S.rows.length&&!ACCS().length&&!S.onbShown&&!document.querySelector(".onb")){ S.onbShown=true; setTimeout(openOnboarding,0); }
+  if(S.mode!=="init"&&(S._okC||S.mode!=="db")&&!S.privVisto&&!(S.cfg.ui&&S.cfg.ui.privOk)&&!document.querySelector(".onb")&&!hayHojaAbierta()){ S.privVisto=true; setTimeout(()=>{ if(!document.querySelector(".onb")&&!hayHojaAbierta()) abrirPrivacidad(); else S.privVisto=false; },400); }
   hideTip(); applyUI(); renderFresh(); document.getElementById("main").classList.remove("has-sel");
   setStatus();
   try{ localStorage.setItem("fp-last",S.view); }catch(_){}
@@ -4873,7 +4929,7 @@ function render(){
   const bs=document.getElementById("rev-badge-sub"); if(bs){ bs.hidden=!rd.total; bs.textContent=rd.total; }
   marcaNav(); if(S.mode!=="init") guardaFiltros();
   const m=document.getElementById("main");
-  m.innerHTML=updBanner()+(S.view==="movimientos"?"":remindBanner())+({inicio:vInicio,movimientos:vMov,revision:vRev,resumen:vResumen,ahorro:vAhorro,patrimonio:vPatri,limites:vLim,reglas:vReglas,ayuda:vAyuda,prevision:vPrev,ritmo:vRitmo,manual:vManual,explorar:vExplorar,recurrentes:vRecurrentes}[S.view])(rd);
+  m.innerHTML=updBanner()+(S.view==="movimientos"?"":remindBanner())+({inicio:vInicio,movimientos:vMov,revision:vRev,resumen:vResumen,ahorro:vAhorro,patrimonio:vPatri,limites:vLim,reglas:vReglas,ayuda:vAyuda,prevision:vPrev,ritmo:vRitmo,manual:vManual,explorar:vExplorar,recurrentes:vRecurrentes,financiaciones:vFin}[S.view])(rd);
   m_tableLabels();
   decorate(m,rd);
   (bind[S.view]||(()=>{}))();
@@ -5133,6 +5189,7 @@ function vRev(rd){
   if(rd.dups.length) sec.push(`<div class="panel"><h3>Movimientos a mano que ya vienen en un extracto (${rd.dups.length})</h3><p class="note">Los añadiste a mano y el banco trae uno de la misma cuenta, con el mismo importe y fecha parecida. <b>Fusionar</b> deja el del banco y conserva tu categoría, nota y tickets; <b>Eliminar el mío</b> borra el que pusiste a mano.</p>
     <div class="acclist">${rd.dups.map(({h,r,d})=>`<div class="dup"><div class="dup-pair"><div><span class="pill p-acc">A mano</span> <b>${esc(h.desc)}</b><div class="sub">${fdate(h.f)} · ${esc(accShort(h.acc))} · ${esc(h.cat)} › ${esc(h.sub)}</div></div><div><span class="pill p-no">Banco</span> <b>${esc(r.desc)}</b><div class="sub">${fdate(r.f)}${d?` (${d} ${d===1?"día":"días"} de diferencia)`:""} · ${esc(r.cat)} › ${esc(r.sub)}</div></div><b class="dup-imp">${eur(h.imp)}</b></div>
      <div class="row"><button type="button" class="btn sm primary" data-dupm="${h.id}|${r.id}">Fusionar</button><button type="button" class="btn sm danger" data-dupd="${h.id}">Eliminar el mío</button><button type="button" class="btn sm" data-dupn="${h.id}|${r.id}">No son el mismo</button></div></div>`).join("")}</div></div>`);
+  if(rd.fin&&rd.fin.length) sec.push(`<div class="panel"><h3>Cobros de financiaciones y tarjetas por aclarar (${rd.fin.length})</h3><p class="note">Cobros de entidades financieras o de tarjetas de crédito cuyo origen no está en la app. Las fichas están en Patrimonio › Financiaciones.</p>${finPreguntasHTML(rd.fin)}</div>`);
   if(rd.breaksOk&&!rd.breaks.length) sec.push(`<p class="note">${rd.breaksOk} ${rd.breaksOk===1?"salto aceptado":"saltos aceptados"} en la cadena de saldos (huecos conocidos). <button class="btn sm" id="brk-reset">Volver a mostrarlos</button></p>`);
   if(rd.breaks.length) sec.push(`<div class="panel"><h3>Saltos en la cadena de saldos (${rd.breaks.length})</h3><p class="note bad">El saldo de estas filas no es el saldo anterior más su importe (§7). Suele indicar un orden mal insertado o un movimiento que falta. El patrimonio se lee del saldo de la última fila, así que conviene resolverlo.</p>
     ${rd.breaks.some(b=>b.gap)?`<p class="note">Los marcados como <b>hueco</b> separan movimientos con semanas de diferencia: casi seguro faltan extractos de ese periodo. Impórtalos (los repetidos se descartan solos) o, si no los vas a tener, pulsa «Aceptar» para que dejen de contar como pendientes.${rd.breaksOk?` ${rd.breaksOk} ya aceptados · <button class="btn sm" id="brk-reset">Volver a mostrarlos</button>`:""}</p>`:""}
@@ -5752,7 +5809,7 @@ function vPrev(){
 // Colchón: efectivo de las cuentas entre el gasto medio de los últimos 12 meses cerrados (sin extraordinarios)
 function colchon(){
   // Colchón = efectivo líquido: las cuentas marcadas «No es líquida» (un plan que no se puede rescatar cuando quieras) no cuentan
-  const noL=ACCS().filter(a=>a.noLiquida&&(lastSaldo(a.id)?.saldo||0)>0.005), cash=ACCS().filter(a=>!a.noLiquida).reduce((t,a)=>t+(lastSaldo(a.id)?.saldo||0),0);
+  const noL=ACCS().filter(a=>(a.noLiquida||accLP(a))&&(lastSaldo(a.id)?.saldo||0)>0.005), cash=ACCS().filter(a=>!a.noLiquida&&!accLP(a)).reduce((t,a)=>t+(lastSaldo(a.id)?.saldo||0),0);
   const ms=C().months.filter(m=>m<thisMonth()&&aggOf(m).n).slice(-12);
   const g=ms.length?ms.reduce((t,m)=>t+gasSinX(aggOf(m)),0)/ms.length:0;
   return {cash,g,n:ms.length,meses:g>0?cash/g:null,excl:noL.map(a=>a.name)};
@@ -5764,14 +5821,16 @@ function patrimonioSerie(){
   const c=C(), first=c.months[0]; if(!first) return null;
   const cm=thisMonth(), ms=[]; for(let m=first;m<=cm;m=addMonths(m,1)) ms.push(m);
   const end=m=>m===cm?today():endOfMonth(m);
-  const accs=ACCS().map(a=>{ const v=accValor(a.id); let L; if(v&&!(c.byAcc[a.id]||[]).some(r=>r.saldo!=null)){
+  const accs=ACCS().filter(a=>!a.efectivo).map(a=>{ const v=accValor(a.id); let L; if(v&&!(c.byAcc[a.id]||[]).some(r=>r.saldo!=null)){
       // Sin saldos en los extractos: se dibuja hacia atrás desde el valor fijado, restando lo aportado después de cada fecha. Lo que no consta como movimiento
       // (años borrados, rendimientos) queda como saldo inicial: así la curva es continua y no hay un salto el mes del valor
       const R=(c.byAcc[a.id]||[]).filter(r=>r.f<=v.f), ap=Math.round((v.saldo-R.reduce((t,r)=>t+r.imp,0))*100)/100; let run=ap;
       L=[{f:(R[0]?R[0].f.slice(0,7):v.f.slice(0,7))+"-01",saldo:ap}].concat(R.map(r=>({f:r.f,saldo:Math.round((run+=r.imp)*100)/100}))); L.push(v); } else L=(c.byAcc[a.id]||[]).map(r=>r.saldo!=null?r:(c.calc.has(r.id)?{f:r.f,saldo:c.calc.get(r.id)}:null)).filter(Boolean); let i=-1; return {a,vals:ms.map(m=>{ const e=end(m); while(i+1<L.length&&L[i+1].f<=e) i++; return i>=0?L[i].saldo:0; })}; });
   const inv=ms.map(m=>m===cm?(etfStats().valor||0):(etfStats(end(m)).valor||0));
   const tot=ms.map((_,i)=>accs.reduce((t,x)=>t+x.vals[i],0)+inv[i]);
-  PSER={ms,accs,inv,tot}; return PSER;
+  // 1.35.1 · Los planes de pensiones son inversión: su valor va a la capa de inversiones, no como una cuenta más
+  const pps=accs.filter(x=>accLP(x.a)), invLP=ms.map(()=>0); pps.forEach(x=>x.vals.forEach((v,i)=>{ inv[i]+=v; invLP[i]+=v; }));
+  PSER={ms,accs:accs.filter(x=>!accLP(x.a)),inv,invLP,tot}; return PSER;
 }
 function deltaHTML(cur,prev,upBad,abs){
   if(!prev&&!cur) return `<span class="delta eq">—</span>`;
@@ -5930,6 +5989,31 @@ async function probarConector(k,b){ const res=document.querySelector(`[data-prob
   catch(e){ console.error(e); pon(false,k==="av"?mcpErrMsg(e):k==="gc"?gcErrMsg(e):gdErrMsg(e)); }
   finally{ b.disabled=false; b.removeAttribute("aria-busy"); } }
 document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest("[data-probar]"); if(b){ e.preventDefault(); probarConector(b.dataset.probar,b); } });
+// 1.40 · Estado de Google en el menú lateral, junto a las fechas de los movimientos: dice con icono y texto si Google Drive y Google Calendar (los conectores de Google que usa la app) responden. Solo el propietario; no escribe nada.
+var GOO={e:"",d:{},busy:false,auto:false,vuelve:false,foco:false};
+const GOO_NOM={gd:"Drive",gc:"Calendar"};
+function gooUso(){ const U=(S.cfg&&S.cfg.ui)||{}, u=[]; if(U.autoDrive&&U.autoDrive.on) u.push("gd"); if(gcCfg().on) u.push("gc"); return u; }
+function renderGoo(){ const el=document.getElementById("goo"); if(!el) return;
+  if(!(mcp&&esDueno)){ el.innerHTML=""; el.hidden=true; return; }
+  el.hidden=false;
+  if(!GOO.e&&!GOO.busy&&!GOO.auto&&S.mode==="db"&&gooUso().length){ GOO.auto=true; setTimeout(gooComprobar,2500); }
+  const partes=Object.keys(GOO.d).map(k=>GOO_NOM[k]+(GOO.d[k]==="ok"?" conectado":GOO.d[k]==="no"?" sin conectar":GOO.d[k]==="pol"?" bloqueado por tu organización":" sin comprobar"));
+  const est=GOO.busy?["fa-spinner","Comprobando Google…"]:GOO.e==="ok"?["fa-circle-check","Google conectado"]:GOO.e==="err"?["fa-triangle-exclamation","Google sin conectar"]:GOO.e==="dud"?["fa-circle-question","No se ha podido comprobar Google"]:["fa-circle-question","Google sin comprobar"];
+  el.innerHTML=`<div class="gl" role="status"><i class="fa-solid ${est[0]}" aria-hidden="true"></i><span>${est[1]}${partes.length&&!GOO.busy?`<small>${esc(partes.join(" · "))}</small>`:""}</span></div><div class="gb"><button type="button" class="btn sm" data-goo="comprobar"${GOO.busy?" disabled":""}><i class="fa-solid fa-plug-circle-check" aria-hidden="true"></i>Comprobar</button>${GOO.e==="err"&&!GOO.busy?`<button type="button" class="btn sm" data-goo="reconectar"><i class="fa-solid fa-link" aria-hidden="true"></i>Reconectar</button>`:""}</div>`;
+  if(GOO.foco&&!GOO.busy){ GOO.foco=false; const b=el.querySelector('[data-goo="comprobar"]'); if(b) b.focus(); } }
+async function gooComprobar(){
+  if(GOO.busy||!(mcp&&esDueno)) return;
+  const uso=gooUso(), L=uso.length?uso:["gd","gc"];
+  GOO.busy=true; renderGoo();
+  const cod=e=>CONECTA_ERR(e&&e.code)?"no":(e&&e.code==="blocked_by_policy")?"pol":"?";
+  const prueba={
+    gd:async()=>{ try{ await mcp.callTool(GD,"trash_file",{fileId:"prueba-de-conexion-finanzas"}); return "ok"; }catch(e){ return e&&e.code&&!CONECTA_ERR(e.code)&&e.code!=="rate_limited"&&e.code!=="blocked_by_policy"?"ok":cod(e); } },
+    gc:async()=>{ try{ await gcCalendarios(); return "ok"; }catch(e){ return cod(e); } } };
+  const d={}; await Promise.all(L.map(async k=>{ try{ d[k]=await prueba[k](); }catch(e){ d[k]="?"; } }));
+  GOO.d=d; GOO.e=L.some(k=>d[k]==="no"||d[k]==="pol")?"err":L.every(k=>d[k]==="ok")?"ok":"dud"; GOO.busy=false; renderGoo(); }
+document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest("[data-goo]"); if(!b) return; e.preventDefault();
+  if(b.dataset.goo==="reconectar"){ GOO.vuelve=true; window.open(URL_CONECTORES,"_blank","noopener"); } else { GOO.foco=true; gooComprobar(); } });
+document.addEventListener("visibilitychange",()=>{ if(!document.hidden&&GOO.vuelve){ GOO.vuelve=false; gooComprobar(); } });
 function gdErrMsg(e){ const c=e&&e.code; if(CONECTA_ERR(c)) S.verAyuda="gd";
   return c==="needs_reauth"||c==="server_not_connected"||c==="server_not_found"||c==="selection_required"?"Google Drive no está conectado (o hay que volver a autorizarlo). Sigue los pasos de «Cómo conectar Google Drive», en Ajustes › Copias y ayuda.":
     c==="not_in_manifest"||c==="not_granted"||c==="consent_required"?"Esta app no tiene permiso para usar Google Drive: actívalo en el menú Permisos del artifact. Los pasos están en «Cómo conectar Google Drive», en Ajustes › Copias y ayuda.":
@@ -6255,7 +6339,7 @@ const shotAvailable=()=>!!sample||shotLocal();
 const MES_N={ene:1,jan:1,feb:2,mar:3,abr:4,apr:4,may:5,jun:6,jul:7,ago:8,aug:8,sep:9,set:9,oct:10,nov:11,dic:12,dec:12};
 async function shotsClaude(blobs){
   const out=[]; let banco="", cuenta="";
-  const lista=ACCS().filter(a=>!a.inactiva).map(a=>({id:a.id,banco:(BANKS.find(b=>b.id===a.bank)||{}).n||a.bank||"",nombre:a.name}));
+  const lista=ACCS().filter(a=>!a.inactiva&&!a.efectivo).map(a=>({id:a.id,banco:(BANKS.find(b=>b.id===a.bank)||{}).n||a.bank||"",nombre:a.name}));
   for(let i=0;i<blobs.length;i+=4){
     const res=await sample.json(`Estas imágenes son capturas de pantalla de la app de un banco o bróker con una lista de movimientos. Cuentas posibles: ${JSON.stringify(lista)}. Indica en "cuenta" el id de la cuenta a la que pertenecen SOLO si se ve claramente (logotipo, nombre del banco, diseño inconfundible de su app o número de cuenta); si hay cualquier duda, pon null. Extrae TODOS los movimientos visibles. Devuelve SOLO un objeto JSON: {"cuenta": "id o null", "banco": "nombre del banco o app si se reconoce, o null", "movimientos": [{"fecha": "AAAA-MM-DD", "concepto": "texto del movimiento tal como aparece", "importe": -12.34}]}. Reglas: "importe" negativo para pagos, cargos y compras; positivo para ingresos y abonos; con punto decimal. Si la lista agrupa por días con cabeceras («Hoy», «Ayer», «14 oct»…), aplica esa fecha a los movimientos de debajo. Hoy es ${today()}; si falta el año, usa el más reciente que no sea futuro. No incluyas saldos, totales, ni filas repetidas por el desplazamiento entre capturas. Si no hay movimientos, devuelve la lista vacía.`,{images:blobs.slice(i,i+4),modelTier:"default"});
     if(res&&res.banco&&!banco) banco=String(res.banco);
@@ -6378,7 +6462,7 @@ function openQuick(){
     else if(k==="tk") openTicketReader(); else if(k==="sh") openShotReader(); else if(k==="man") openManual(); else if(k==="cie") openCierre(pm); });
 }
 function openManual(){
-  const root=document.getElementById("drawer-root"), accs=ACCS().filter(a=>!a.inactiva);
+  const root=document.getElementById("drawer-root"), accs=ACCS().filter(a=>!a.inactiva&&!a.efectivo);
   if(!accs.length){ toast("Primero da de alta una cuenta en Reglas › Cuentas y bancos."); return; }
   let sign=-1;
   root.innerHTML=`<div class="drawer-bg" id="dbg"><form class="drawer" id="mf" aria-label="Añadir movimiento">
@@ -6387,23 +6471,25 @@ function openManual(){
    <div class="seg" role="group" aria-label="Tipo"><button type="button" data-ms="-1" aria-pressed="true">Gasto</button><button type="button" data-ms="1" aria-pressed="false">Ingreso</button></div>
    <label class="f"><span>Importe (€)</span><input type="number" id="mf-imp" step="0.01" min="0" inputmode="decimal" placeholder="0,00" class="u-fs-28 u-b-600 u-xw-220" required></label>
    <label class="f"><span>Descripción</span><input id="mf-desc" placeholder="Por ejemplo, Mercado de los sábados" required></label>
-   <div class="u-g-10 grid2"><label class="f"><span>Fecha</span><input type="date" id="mf-f" value="${today()}" required></label><label class="f"><span>Cuenta</span><select id="mf-acc">${accs.map(a=>`<option value="${esc(a.id)}">${esc(a.name)}</option>`).join("")}</select></label></div>
+   <div class="u-g-10 grid2"><label class="f"><span>Fecha</span><input type="date" id="mf-f" value="${today()}" required></label><label class="f"><span>Cuenta</span><select id="mf-acc">${accs.map(a=>`<option value="${esc(a.id)}">${esc(a.name)}</option>`).join("")}<option value="__efe">Efectivo (no toca ningún saldo)</option></select></label></div>
    <label class="f"><span>Categoría › subcategoría</span><select id="mf-cat">${catSubOptions("",true)}</select></label>
-   <label class="f"><span>Saldo de la cuenta tras el movimiento (€)</span><input type="number" step="0.01" id="mf-saldo" inputmode="decimal" class="u-xw-220"><small class="sub" id="mf-saldo-h"></small></label>
+   <label class="f" id="mf-saldo-f"><span>Saldo de la cuenta tras el movimiento (€)</span><input type="number" step="0.01" id="mf-saldo" inputmode="decimal" class="u-xw-220"><small class="sub" id="mf-saldo-h"></small></label>
+   <p class="note" id="mf-efe-h" hidden><i class="fa-solid fa-money-bill-wave" aria-hidden="true"></i> Pagado o cobrado en metálico: cuenta en tus gastos o ingresos con su categoría, pero no cambia el saldo de ninguna cuenta. Si el dinero salió de un cajero, esa retirada ya cuenta como gasto en «Cajeros»: cámbiala a «Movimientos excluidos» para no contarlo dos veces.</p>
    <div class="row actions"><span class="spacer"></span><button type="button" class="btn" id="mf-cancel" data-cerrar>Cancelar</button><button type="submit" class="btn primary">Guardar</button></div></form></div>`;
   const close=()=>{ root.innerHTML=""; };
   document.getElementById("dbg").addEventListener("click",e=>{ if(e.target.id==="dbg") close(); });
   // El saldo es opcional: si la cuenta ya tiene uno conocido, se calcula solo; si no (una cuenta sin extractos), hay que escribirlo para que cuente en Patrimonio
-  const pintaSaldo=()=>{ const acc=document.getElementById("mf-acc").value, l=lastSaldo(acc), el=document.getElementById("mf-saldo"), h=document.getElementById("mf-saldo-h"), v=parseNum(document.getElementById("mf-imp").value);
+  const pintaSaldo=()=>{ const acc=document.getElementById("mf-acc").value, efe=acc==="__efe"; document.getElementById("mf-saldo-f").hidden=efe; document.getElementById("mf-efe-h").hidden=!efe; if(efe) return; const l=lastSaldo(acc), el=document.getElementById("mf-saldo"), h=document.getElementById("mf-saldo-h"), v=parseNum(document.getElementById("mf-imp").value);
     el.placeholder=l&&v!=null?"≈ "+eur(Math.round((l.saldo+sign*Math.abs(v))*100)/100):"";
     h.textContent=l?`Opcional. Vacío: se calcula a partir de ${eur(l.saldo)} y queda provisional hasta que llegue el extracto.`:"Esta cuenta no tiene ningún saldo conocido: escribe el que ves en el banco o no contará en Patrimonio."; };
   document.getElementById("mf-acc").onchange=pintaSaldo; document.getElementById("mf-imp").oninput=pintaSaldo; pintaSaldo();
   root.querySelectorAll("[data-ms]").forEach(b=>b.onclick=()=>{ sign=+b.dataset.ms; root.querySelectorAll("[data-ms]").forEach(x=>x.setAttribute("aria-pressed",x===b)); pintaSaldo(); });
   setTimeout(()=>document.getElementById("mf-imp").focus(),50);
   document.getElementById("mf").addEventListener("submit",e=>{ e.preventDefault();
-    const inp=document.getElementById("mf-imp"), v=isFinite(inp.valueAsNumber)?inp.valueAsNumber:parseNum(inp.value), f=document.getElementById("mf-f").value, desc=document.getElementById("mf-desc").value.trim(), acc=document.getElementById("mf-acc").value, cs=document.getElementById("mf-cat").value;
+    const inp=document.getElementById("mf-imp"), v=isFinite(inp.valueAsNumber)?inp.valueAsNumber:parseNum(inp.value), f=document.getElementById("mf-f").value, desc=document.getElementById("mf-desc").value.trim(), cs=document.getElementById("mf-cat").value; let acc=document.getElementById("mf-acc").value;
     if(!(v>0)||!f||!desc){ toast("Indica importe, fecha y descripción."); return; }
-    const sd=document.getElementById("mf-saldo").value.trim(), saldo=sd!==""&&Number.isFinite(+sd)?Math.round(+sd*100)/100:null;
+    const efe=acc==="__efe", sd=efe?"":document.getElementById("mf-saldo").value.trim(), saldo=sd!==""&&Number.isFinite(+sd)?Math.round(+sd*100)/100:null;
+    if(efe){ acc=(ACCS().find(a=>a.efectivo)||{}).id; if(!acc){ acc="EFECTIVO"; S.cfg.accounts=ACCS().concat([{id:acc,name:"Efectivo",bank:"otro",kind:"Efectivo",c:"gris",efectivo:true}]); saveCfg(); } }
     const imp=Math.round(sign*v*100)/100, r={id:acc+"-man-"+uid(),hand:true,acc,k:f+"#9"+uid(),f,desc,com:"",imp,saldo,tipo:"",cat:"",sub:"",src:"",srcNote:"",obs:"",log:[{d:today(),t:"Añadido a mano"}]};
     if(cs){ const [c,sb]=cs.split("|"); r.cat=c; r.sub=sb; r.src="manual"; r.srcNote="Añadido a mano"; } else categorize(r);
     S.rows.push(r); autoAdjust(); invalidate(); commit(); close(); render(); toast(`Movimiento añadido: ${eur(imp)}`); });
@@ -6429,9 +6515,17 @@ function patIdx12(PS){ if(!PS) return null; const hoy=today(), obj=(+hoy.slice(0
 // Gráfico de Patrimonio de Inicio: efectivo e inversiones apilados, máximo y último mes marcados, y cada mes consultable con el ratón, al tocar o con las flechas
 let PSPK=null;
 // Efectivo de hoy separado: líquido y a plazo (cuentas «No es líquida»: un depósito o un plan que no se puede retirar libremente)
-function efSep(P){ const r={liq:0,plazo:0,nPlazo:[],nLiq:0}; P.accs.forEach(x=>{ const v=x.last?.saldo||0; if(x.a&&x.a.noLiquida){ r.plazo+=v; if(Math.abs(v)>0.005) r.nPlazo.push(x.a.name); } else { r.liq+=v; if(x.last) r.nLiq++; } }); return r; }
+function desgloseGraf(P,E,CO){
+  const parts=[{n:"Efectivo",v:E.liq,c:"var(--c-azul)"},{n:"A plazo",v:E.plazo,c:"var(--c-amarillo)"},{n:"Inversiones",v:(P.etf.valor||0)+E.pp,c:"var(--c-verde)"}].filter(x=>x.v>0.005);
+  const tot=parts.reduce((t,x)=>t+x.v,0); let h="";
+  if(tot>0) h+=`<div><div class="dg-tit">Reparto</div><div class="dg-bar" role="img" aria-label="Reparto del patrimonio: ${esc(parts.map(x=>x.n+" "+pct(x.v/tot)).join(", "))}">${parts.map(x=>`<i class="dg-seg" style="width:${(x.v/tot*100).toFixed(2)}%;background:${x.c}"></i>`).join("")}</div><div class="dg-leg">${parts.map(x=>`<span><i class="sw" style="background:${x.c}"></i>${esc(x.n)} <b>${pct(x.v/tot)}</b></span>`).join("")}</div></div>`;
+  if(CO&&CO.meses!=null){ const m=Math.max(0,CO.meses), e=estColchon(m);
+    h+=`<div class="dg-col"><div class="dg-tit">Colchón: franja recomendada de 3 a 6 meses</div><div class="dg-pista" role="img" aria-label="Colchón de ${m.toLocaleString("es-ES",{maximumFractionDigits:1})} meses de gasto. ${esc(e.t)}"><i class="dg-zona"></i><i class="dg-nivel ${e.c}" style="width:${(Math.min(m,6)/6*100).toFixed(2)}%"></i></div><div class="dg-esc"><span>0</span><span>3</span><span>6 meses</span></div></div>`; }
+  return h?`<div class="dg-graf">${h}</div>`:"";
+}
+function efSep(P){ const r={liq:0,plazo:0,nPlazo:[],nLiq:0,pp:0,nPP:[]}; P.accs.forEach(x=>{ const v=x.last?.saldo||0; if(accLP(x.a)){ r.pp+=v; r.nPP.push(x.a.name); } else if(x.a&&x.a.noLiquida){ r.plazo+=v; if(Math.abs(v)>0.005) r.nPlazo.push(x.a.name); } else { r.liq+=v; if(x.last) r.nLiq++; } }); return r; }
 const mesLargo=m=>MESES[+m.slice(5)-1]+" de "+m.slice(0,4);
-function patSpark(PS){ const n=Math.min(12,PS.tot.length); PSPK=null; if(n<2) return ""; const k=PS.tot.length-n, v=PS.tot.slice(k), inv=PS.inv.slice(k).map(x=>Math.max(0,x||0)), ms=PS.ms.slice(k), pz=v.map((_,i)=>Math.max(0,PS.accs.filter(x=>x.a.noLiquida).reduce((t,x)=>t+x.vals[k+i],0)));
+function patSpark(PS){ const n=Math.min(12,PS.tot.length); PSPK=null; if(n<2) return ""; const k=PS.tot.length-n, v=PS.tot.slice(k), inv=PS.inv.slice(k).map((x,i)=>Math.max(0,x||0)+PS.accs.filter(y=>accPP(y.a)).reduce((t,y)=>t+Math.max(0,y.vals[k+i]||0),0)), ms=PS.ms.slice(k), pz=v.map((_,i)=>Math.max(0,PS.accs.filter(x=>x.a.noLiquida&&!accPP(x.a)).reduce((t,x)=>t+x.vals[k+i],0)));
   const W=300,H=64, mn=Math.min(...v), mx=Math.max(...v);
   const paso=x=>{ const p=Math.pow(10,Math.floor(Math.log10(Math.max(1,Math.abs(x))))); return Math.ceil(x/p*2)/2*p; };
   const lo=mn>=0?0:-paso(-mn), hi=mx>0?paso(mx):0, rg=hi-lo||1, sx=i=>i/(n-1)*W, sy=x=>H-(x-lo)/rg*H;
@@ -6542,9 +6636,11 @@ function porPagarSlide(){ const {P,dh,t}=porPagar(); if(!P.length) return [];
   return [["Por pagar este mes",`<div class="panel pila-pp"><div class="row"><h3>Por pagar este mes</h3><span class="spacer"></span><span class="sub">en cargos fijos</span></div><p class="u-m-0 dx-s-v"><b>${eurR(t)}</b> <span class="sub">${P.length===1?"1 cargo":P.length+" cargos"}</span></p><div class="dx-list">${fil}</div><div class="row pila-pie"><span class="sub">${P.length>4?`y ${P.length-4} más`:""}</span><span class="spacer"></span><button type="button" class="btn sm" data-go="recurrentes">Ver recurrentes<i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button></div></div>`]]; }
 function iniExtractosHTML(){ const D=datosExtractos(), h=D.hab[0], I=D.inf, cp=comPropuestos().length, T=[];
   const k=(tit,go,ver,ic,v,t,sub,est)=>[tit,`<div class="panel dx-s"><div class="row"><h3>${tit}</h3><span class="spacer"></span><button type="button" class="btn sm" data-go="${go}">Ver<span class="sr-only"> ${ver}</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button></div><p class="u-m-0 dx-s-v"><span class="dx-k-ic${est?" "+est:""}"><i class="fa-solid ${ic}" aria-hidden="true"></i></span><b>${v}</b></p><p class="u-m-0 dx-s-t">${t}</p>${sub?`<small class="sub">${sub}</small>`:""}</div>`];
-  if(h) T.push(k("Tu gasto más repetido","explorar","hábitos","fa-repeat",eurR(h.mes),`al mes en ${esc(h.sub.charAt(0).toLowerCase()+h.sub.slice(1))}`,`${h.vm.toLocaleString("es-ES",{maximumFractionDigits:1})} veces · ${eurR(h.pv)} cada vez`));
+  const Ba=D.ban.a, bal=Ba.ganT-Ba.comT; if(Ba.com.length||Ba.ganT>0.005) T.push(k("Comisiones e intereses","patrimonio","comisiones e intereses","fa-building-columns",`${bal<0?"−":"+"}${eurR(Math.abs(bal))}`,bal<0?`en contra en ${D.ban.y}`:`a tu favor en ${D.ban.y}`,`${eurR(Ba.ganT)} de intereses y rendimientos · ${Ba.comT>0.005?eurR(Ba.comT)+" en comisiones":"sin comisiones"}`,bal<0?"bad":"ok"));
+  if(h) T.push(k("Tu gasto más repetido","explorar","hábitos","fa-repeat",eurR(h.mes),`al mes en ${esc(h.sub.charAt(0).toLowerCase()+h.sub.slice(1))}`,`${h.vm.toLocaleString("es-ES",{maximumFractionDigits:1})} veces · ${eurR(h.pv)} cada vez · últimos ${D.habN} meses`));
   if(I.tot!=null&&Math.abs(I.tot)>=0.02) T.push(k("Lo que cuestan tus compras","explorar","precios",I.tot>0?"fa-arrow-trend-up":"fa-arrow-trend-down",`${I.tot>0?"+":"−"}${pct(Math.abs(I.tot))}`,"por compra en tus tiendas habituales","frente a hace un año",I.tot>0?"bad":"ok"));
   if(cp) T.push(k("Comentarios propuestos","revision","comentarios propuestos","fa-comment",cp,cp===1?"comentario para aceptar":"comentarios para aceptar","en Revisión"));
+  const fq=finPreguntas(); if(fq.length) T.push(k("Cobros por aclarar","financiaciones","cobros por aclarar","fa-circle-question",fq.length,fq.length===1?"cobro por aclarar":"cobros por aclarar","en Financiaciones","warn"));
   return pilaHTML("dx","De tus extractos",T); }
 
 function vInicio(rd){
@@ -6579,7 +6675,7 @@ function vInicio(rd){
    ${cats.length?`<div class="ini-cats">${cats.map(x=>{ const exc=x.lim&&x.v>x.lim, nom=`${x.c.n}: ${eur0(x.v)}${totCats?`, el ${pct(x.v/totCats)} del gasto`:""}${x.lim?` de un límite de ${eur0(x.lim)}${exc?`, excedido en ${eur0(x.v-x.lim)}`:""}`:""}. Ver sus movimientos`;
      return `<div class="ic-row drill" data-drill="${esc(x.c.n)}" data-fl="gas" ${per==="mes"?`data-mes="${cm}"`:`data-year="${y}"`} tabindex="0" role="link" aria-label="${esc(nom)}"><span class="ic-n">${catBadge(x.c.n)}<span>${esc(x.c.n)}</span></span><span class="ic-v"><b>${eur0(x.v)}</b>${x.lim?`<span class="sub"> de ${eur0(x.lim)}</span>`:totCats?`<span class="sub"> · ${pct(x.v/totCats)}</span>`:""}</span><div class="ic-bar" aria-hidden="true"><i style="width:${Math.min(100,x.v/maxV*100)}%;background:${exc?"var(--bad)":catColor(x.c.n)}"></i>${x.lim?`<span class="ic-lim" style="left:${Math.min(100,x.lim/maxV*100)}%"></span>`:""}</div>${exc?`<span class="ic-exc" aria-hidden="true"><i class="fa-solid fa-triangle-exclamation"></i>Excedido en ${eur0(x.v-x.lim)}</span>`:""}</div>`; }).join("")}</div>
    <div class="row ini-en-pie"><span class="sub">${nCats>cats.length?`${cats.length} de ${nCats} categorías`:`${nCats} ${nCats===1?"categoría":"categorías"}`}${per==="mes"&&cats.some(x=>x.lim)?" · la raya es tu límite":""}</span><span class="spacer"></span><button type="button" class="btn sm" data-go="resumen">Ver en Resumen<i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button></div>`:`<p class="sub">Aún no hay gastos en este periodo.</p>`}</div>`]].concat(per==="mes"?porPagarSlide():[]))}
-   <div class="ini-col">${pilaHTML("pat","Patrimonio",[["Patrimonio",`<div class="panel drill pat-card" data-go="patrimonio"><div class="row"><h3>Patrimonio</h3><span class="spacer"></span><button type="button" class="btn sm" data-go="patrimonio">Ver<span class="sr-only"> patrimonio</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button></div><div><div class="pat-hero">${eur0(P.total)}</div>${totPrev!=null?`<small class="kdelta">${deltaHTML(P.total,totPrev,false,true)} <span class="sub">vs fin de ${MESES[+pm.slice(5)-1]}</span></small>`:""}${(()=>{ const j=patIdx12(PS); return j==null?"":`<small class="kdelta">${deltaHTML(P.total,PS.tot[j],false,true)} <span class="sub" title="Desde el ${fdate(endOfMonth(PS.ms[j]))}">en 12 meses</span></small>`; })()}</div>${PS?patSpark(PS):""}</div>`],["Desglose del patrimonio",`<div class="panel drill pat-card" data-go="patrimonio"><div class="row"><h3>Desglose</h3><span class="spacer"></span><button type="button" class="btn sm" data-go="patrimonio">Ver<span class="sr-only"> patrimonio</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button></div><dl class="kv">${(()=>{ const E=efSep(P); return `<dt>Efectivo</dt><dd>${eur0(E.liq)}</dd>${E.nPlazo.length?`<dt>A plazo</dt><dd>${eur0(E.plazo)} <span class="sub">· ${esc(E.nPlazo.join(", "))}</span></dd>`:""}`; })()}<dt>Inversiones</dt><dd>${eur0(P.etf.valor||0)}</dd><dt>Colchón</dt><dd style="color:${CO.meses==null?"inherit":CO.meses<3?"var(--bad)":"var(--ok)"}">${CO.meses==null?"—":`<i class="fa-solid ${estColchon(CO.meses).ic}" aria-hidden="true"></i> `+CO.meses.toLocaleString("es-ES",{maximumFractionDigits:1})+" meses de gasto"}</dd>${CO.meses==null?"":`<dt class="sr-only">Valoración</dt><dd class="sub ini-est">${estColchon(CO.meses).t}</dd>`}</dl></div>`]])}
+   <div class="ini-col">${pilaHTML("pat","Patrimonio",[["Patrimonio",`<div class="panel drill pat-card" data-go="patrimonio"><div class="row"><h3>Patrimonio</h3><span class="spacer"></span><span class="sub">hoy</span><button type="button" class="btn sm" data-go="patrimonio">Ver<span class="sr-only"> patrimonio</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button></div><div><div class="pat-hero">${eur0(P.total)}</div>${totPrev!=null?`<small class="kdelta">${deltaHTML(P.total,totPrev,false,true)} <span class="sub">vs fin de ${MESES[+pm.slice(5)-1]}</span></small>`:""}${(()=>{ const j=patIdx12(PS); return j==null?"":`<small class="kdelta">${deltaHTML(P.total,PS.tot[j],false,true)} <span class="sub" title="Desde el ${fdate(endOfMonth(PS.ms[j]))}">en 12 meses</span></small>`; })()}</div>${PS?patSpark(PS):""}</div>`],["Desglose del patrimonio",`<div class="panel drill pat-card" data-go="patrimonio"><div class="row"><h3>Desglose</h3><span class="spacer"></span><button type="button" class="btn sm" data-go="patrimonio">Ver<span class="sr-only"> patrimonio</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button></div><dl class="kv">${(()=>{ const E=efSep(P); return `<dt>Efectivo</dt><dd>${eur0(E.liq)}</dd>${E.nPlazo.length?`<dt>A plazo</dt><dd>${eur0(E.plazo)} <span class="sub">· ${esc(E.nPlazo.join(", "))}</span></dd>`:""}<dt>Inversiones</dt><dd>${eur0((P.etf.valor||0)+E.pp)}${E.nPP.length?` <span class="sub">· con ${esc(E.nPP.join(", "))}</span>`:""}</dd>`; })()}<dt>Colchón</dt><dd style="color:${CO.meses==null?"inherit":CO.meses<3?"var(--bad)":"var(--ok)"}">${CO.meses==null?"—":`<i class="fa-solid ${estColchon(CO.meses).ic}" aria-hidden="true"></i> `+CO.meses.toLocaleString("es-ES",{maximumFractionDigits:1})+" meses de gasto"}</dd>${CO.meses==null?"":`<dt class="sr-only">Valoración</dt><dd class="sub ini-est">${estColchon(CO.meses).t}</dd>`}</dl>${desgloseGraf(P,efSep(P),CO)}</div>`]].concat(finTarjetaInicio()))}
 ${iniExtractosHTML()}</div>
   </div>
   <div class="panel ini-mas"><h3>${per==="mes"?`Más de ${MESES[+cm.slice(5)-1]}`:`Más de ${y}`}</h3><div class="ini-links">${(per==="mes"?[["limites","fa-gauge-high","Límites"],["prevision","fa-calendar-days","Próximos cargos"]]:[["ahorro","fa-piggy-bank","Ahorro y objetivo"],["explorar","fa-file-lines","Informes"]]).map(([v,ic,t])=>`<button type="button" class="btn" data-go="${v}"><i class="fa-solid ${ic}" aria-hidden="true"></i>${t}<i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>`).join("")}</div></div>
@@ -6590,6 +6686,7 @@ ${iniExtractosHTML()}</div>
   </section>`;
 }
 function drawInicio(){
+  drawFinChart("ch-deu");
   const per=((S.cfg.ui||{}).inicioPer)==="anio"?"anio":"mes", cm=thisMonth(), y=cm.slice(0,4); if(!document.getElementById("ch-ini")) return;
   if(per==="mes") drawRitmo("ch-ini",true);
   else {
@@ -7123,6 +7220,26 @@ const guardaPrecio=b=>()=>{ const id=b.dataset.esave, inp=document.getElementByI
       const prevP=(S.cfg.etfs[id]||{}).precio; if(prevP>0&&(p/prevP>3||p/prevP<1/3)&&b.dataset.confirm!==String(p)){ b.dataset.confirm=String(p); b.textContent="¿Seguro? "+eur(p,4); toast(`El precio anterior era ${eur(prevP,4)}. Pulsa otra vez para guardarlo igualmente.`); return; }
       const nm=document.getElementById("en-"+id), big=savePrice(id,p,d,"Introducido a mano",nm?nm.value:undefined); UI.cerrarHoja(); render();
       toast(big?"Guardado. Ojo: difiere más de un 15 % del valor anterior.":id===PM_ID?"Valor guardado":"Precio guardado"); };
+// Plan de pensiones: tarjeta en Patrimonio y hoja para apuntar el valor liquidativo (y, si han cambiado, las participaciones y lo aportado)
+function ppCard(x){ const id=x.a.id, viejo=x.age>31;
+  return `<div class="panel inv-card"><div class="row"><div class="u-f-1 u-mw-200"><b class="u-b-600">${esc(x.a.name)}</b><div class="sub">Plan de pensiones · no se puede retirar libremente</div></div>${viejo?`<span class="pill p-warn"><i class="fa-solid fa-clock" aria-hidden="true"></i> Valor de hace ${x.age} días</span>`:`<span class="pill p-ok"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Valor al día</span>`}</div>
+   <dl class="kv"><dt>Valor actual</dt><dd>${eur(x.valor)}</dd><dt>Rendimiento</dt><dd style="color:${x.plus==null?"inherit":x.plus>=0?"var(--ok)":"var(--bad)"}">${x.plus==null?"—":`${signoHTML(x.plus)}${eur(x.plus)} (${pct(x.plus/x.aport)})`}</dd><dt>Aportado</dt><dd>${x.aport!=null?eur(x.aport):"—"}</dd><dt>Participaciones</dt><dd>${(+x.p.u).toLocaleString("es-ES",{maximumFractionDigits:6})}</dd></dl>
+   <div class="row inv-acc"><span class="sub">Valor liquidativo ${eur(+x.p.vl,4)} del ${fdate(x.p.f)}</span><span class="spacer"></span><button type="button" class="btn" data-ppvl="${esc(id)}"><i class="fa-solid fa-pen" aria-hidden="true"></i>Actualizar valor</button></div></div>`; }
+function abrirVL(id){ const a=accById(id), p=accPP(a); if(!p) return; const root=hojaRaiz();
+  root.innerHTML=`<div class="drawer sheet" id="pz" aria-labelledby="pz-t">
+   <div class="row"><h2 id="pz-t">Actualizar valor</h2><span class="spacer"></span><button type="button" class="icon-btn" data-cerrar-pz aria-label="Cerrar"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></div>
+   <p class="u-m-0 sub"><b class="u-c-fg">${esc(a.name)}</b> · copia los datos de la posición del plan en la app de tu banco</p>
+   <label class="f"><span>Valor liquidativo (€ por participación)</span><input type="number" id="ppvl-v" step="0.000001" min="0" inputmode="decimal" value="${p.vl}"></label>
+   <label class="f"><span>Fecha del valor liquidativo</span><input type="date" id="ppvl-f" value="${esc(today())}" max="${today()}"><small class="sub" data-fecha-de="ppvl-f"></small></label>
+   <label class="f"><span>Participaciones</span><input type="number" id="ppvl-u" step="0.000001" min="0" inputmode="decimal" value="${p.u}"><small class="sub">Cambian si aportas o rescatas.</small></label>
+   <label class="f"><span>Total aportado (€)</span><input type="number" id="ppvl-a" step="0.01" min="0" inputmode="decimal" value="${p.aport||""}"><small class="sub">Lo que tu banco llama «Inversión». Sirve para el rendimiento.</small></label>
+   <div class="row actions"><button type="button" class="btn" data-cerrar-pz>Cancelar</button><span class="spacer"></span><button type="button" class="btn primary" id="ppvl-ok">Guardar</button></div></div>`;
+  root.querySelectorAll("[data-cerrar-pz]").forEach(x=>x.onclick=()=>UI.cerrarHoja());
+  document.getElementById("ppvl-ok").onclick=()=>{ const g=k=>document.getElementById("ppvl-"+k), vl=g("v").valueAsNumber, f=g("f").value, u=g("u").valueAsNumber, ap=g("a").valueAsNumber;
+    if(!(vl>0)||!f||!(u>0)){ toast("Indica el valor liquidativo, su fecha y las participaciones."); return; }
+    S.cfg.accounts=ACCS().map(x=>{ if(x.id!==id) return x; const h=((x.pp||{}).hist||[]).filter(q=>q.f!==f).concat([{f,vl}]).sort((m,n)=>m.f<n.f?-1:1); const pp={u,vl,f,hist:h}; if(ap>0) pp.aport=Math.round(ap*100)/100; return Object.assign({},x,{pp}); });
+    saveCfg(); UI.cerrarHoja(); render(); toast("Valor guardado"); };
+  enlazaFechaLarga(root); setTimeout(()=>{ const i=document.getElementById("ppvl-v"); if(i) i.focus(); },120); }
 function abrirPrecio(id){ const e=etfStats().list.find(x=>x.isin===id); if(!e) return; const pm=e.kind==="valor", root=hojaRaiz();
   const f=pm?today():(e.fechaNav||today());
   root.innerHTML=`<div class="drawer sheet" id="pz" aria-labelledby="pz-t">
@@ -7135,6 +7252,190 @@ function abrirPrecio(id){ const e=etfStats().list.find(x=>x.isin===id); if(!e) r
   root.querySelectorAll("[data-cerrar-pz]").forEach(x=>x.onclick=()=>UI.cerrarHoja());
   root.querySelectorAll("[data-esave]").forEach(b=>b.onclick=guardaPrecio(b)); enlazaFechaLarga(root);
   setTimeout(()=>{ const i=document.getElementById("ep-"+id); if(i) i.focus(); },120); }
+/* 1.39 · Financiaciones: tarjetas de crédito y compras financiadas. No son cuentas: son deuda y restan del patrimonio. El gasto del mes sigue siendo el recibo que pasa el banco; aquí se ve qué hay dentro */
+const FIN_RE=/cetelem|cofidis|servicios financieros|carrefour efc|wizink|oney|sequra|aplazame|klarna|floa|younited|santander consumer|bbva consumer|caixabank payments|financiera|tarjeta cr[eé]dito/i;
+const DEUDAS=()=>(S.cfg&&S.cfg.deudas)||[];
+const finNorm=t=>sinTildes(String(t||"")).replace(/\s+/g," ").trim();
+const finR2=v=>Math.round(v*100)/100;
+const finK=m=>m.f+"|"+m.d+"|"+m.imp;
+const finCubre=(d,r)=>!!d.patron&&finNorm(r.desc).includes(finNorm(d.patron));
+const finPagos=d=>S.rows.filter(r=>finCubre(d,r)).sort((a,b)=>a.f<b.f?-1:a.f>b.f?1:0);
+const finClave=t=>finNorm(String(t||"").replace(/\(.*$/,"").replace(/\d+/g,"")).replace(/[*,.]+$/,"").trim();
+function finEstado(d){
+  const P=finPagos(d), cargos=P.filter(r=>r.imp<0), dev=P.filter(r=>r.imp>0), hoyM=thisMonth();
+  if(d.tipo!=="tarjeta"){
+    const pag=Math.max(0,cargos.length-dev.length), n=+d.cuotas||0, cu=+d.cuota||0, rest=n?Math.max(0,n-pag):null;
+    const fin=d.primera&&n?addMonths(d.primera.slice(0,7),n-1)+d.primera.slice(7):"";
+    const imp=+d.importe||0, pend=rest==null?0:finR2(imp>0&&cu>0?Math.min(rest*cu,Math.max(0,imp-pag*cu)):rest*cu);
+    return {P,cargos,pag,rest,pend,cuotaMes:rest?cu:0,fin,acabada:rest===0,ult:cargos[cargos.length-1]||null};
+  }
+  const recM=new Set(cargos.map(r=>r.f.slice(0,7)));
+  const apl=(d.apl||[]).map(a=>{ const ini=addMonths(a.f.slice(0,7),1); let pag=0; for(let i=0;i<a.plazos;i++){ const m=addMonths(ini,i); if(m<hoyM||(m===hoyM&&recM.has(m))) pag++; }
+    const rest=Math.max(0,a.plazos-pag); return Object.assign({},a,{ini,pag,rest,pend:finR2(rest*a.cuota),fin:addMonths(ini,a.plazos-1)}); });
+  const movs=d.movs||[], aplK=new Set((d.apl||[]).map(a=>a.k)), esPend=m=>/pendiente/i.test(m.est||"");
+  const porLiq=finR2(movs.filter(esPend).reduce((t,m)=>t-m.imp,0));
+  const desde=movs.length?movs.reduce((a,m)=>m.f<a?m.f:a,"9999").slice(0,7):null;
+  const recibos=cargos.map(r=>{ const M=r.f.slice(0,7), Mp=addMonths(M,-1);
+    const compras=finR2(movs.filter(m=>m.f.slice(0,7)===Mp&&!aplK.has(finK(m))&&!esPend(m)).reduce((t,m)=>t-m.imp,0));
+    const cuotas=finR2(apl.filter(a=>M>=a.ini&&M<=a.fin).reduce((t,a)=>t+a.cuota,0));
+    const dif=finR2(-r.imp-compras-cuotas), est=!desde||Mp<desde?"sin":Math.abs(dif)<0.02?"ok":"no";
+    return {r,M,compras,cuotas,dif,est}; }).reverse();
+  const vivos=apl.filter(a=>a.rest>0);
+  return {P,cargos,apl,movs,aplK,porLiq,desde,recibos,pend:finR2(vivos.reduce((t,a)=>t+a.pend,0)+porLiq),cuotaMes:finR2(vivos.reduce((t,a)=>t+a.cuota,0)),ult:cargos[cargos.length-1]||null};
+}
+const finDeudaViva=()=>finR2(DEUDAS().filter(d=>!d.inactiva).reduce((t,d)=>t+(finEstado(d).pend||0),0));
+// Preguntas: cobros de entidades financieras sin ficha, y recibos recientes de una tarjeta que no cuadran con sus compras
+function finPreguntas(){
+  if(!S.cfg) return [];
+  const dis=S.cfg.dismissed||{}, D=DEUDAS(), out=[], g={};
+  S.rows.forEach(r=>{ if(!(r.imp<0)) return; if(!(FIN_RE.test(r.desc||"")||/tarjetas financieras|liquidaci[oó]n tarjeta/i.test(r.sub||""))) return; if(D.some(d=>finCubre(d,r))) return;
+    const k=finClave(r.desc); (g[k]=g[k]||[]).push(r); });
+  Object.entries(g).forEach(([k,L])=>{ L.sort((a,b)=>a.f<b.f?-1:1); const u=L[L.length-1]; if(dis["fin|"+k]||daysBetween(u.f,today())>400) return; out.push({t:"nueva",k,L,u}); });
+  D.filter(d=>d.tipo==="tarjeta"&&!d.inactiva).forEach(d=>finEstado(d).recibos.filter(x=>x.est==="no"&&daysBetween(x.r.f,today())<=95&&!dis["finr|"+x.r.id]).forEach(x=>out.push({t:"recibo",d,x})));
+  return out;
+}
+function finPreguntasHTML(Q){
+  return `<div class="acclist">${Q.map(q=>q.t==="nueva"?`<div class="dup"><div><span class="pill p-warn"><i class="fa-solid fa-circle-question" aria-hidden="true"></i>¿Qué es?</span> <b>${esc(q.u.desc)}</b><div class="sub">${q.L.length} ${q.L.length===1?"cobro":"cobros"} · el último, ${eur0(q.u.imp)} el ${fdate(q.u.f)} (${esc(accShort(q.u.acc))}) · no sabes de dónde viene: no hay ficha que lo explique</div></div>
+     <div class="row"><button type="button" class="btn sm primary" data-fin-crear="${esc(q.k)}"><i class="fa-solid fa-plus" aria-hidden="true"></i>Crear su ficha</button><button type="button" class="btn sm" data-fin-no="${esc(q.k)}">No es una financiación activa</button></div></div>`
+    :`<div class="dup"><div><span class="pill p-warn"><i class="fa-solid fa-scale-unbalanced" aria-hidden="true"></i>No cuadra</span> <b>Recibo del ${fdate(q.x.r.f)} de ${esc(q.d.nombre)}: ${eur0(-q.x.r.imp)}</b><div class="sub">Las compras de ${esc(mLabel(addMonths(q.x.M,-1)))} suman ${eur0(q.x.compras)} y las cuotas de aplazados ${eur0(q.x.cuotas)}: ${q.x.dif>0?`faltan ${eur0(q.x.dif)}`:`sobran ${eur0(-q.x.dif)}`}. ¿Aplazaste alguna compra o falta importar el extracto?</div></div>
+     <div class="row"><button type="button" class="btn sm primary" data-fin-apl="${esc(q.d.id)}"><i class="fa-solid fa-clock" aria-hidden="true"></i>Aplazar una compra</button><button type="button" class="btn sm" data-fin-impb="${esc(q.d.id)}"><i class="fa-solid fa-file-import" aria-hidden="true"></i>Importar extracto</button><button type="button" class="btn sm" data-fin-ok="${esc(q.x.r.id)}">Está bien así</button></div></div>`).join("")}</div>`;
+}
+const finAplNom=a=>(a.nombre&&a.nombre.trim())||nomMov(a.d);
+const finPill=(c,ic,t)=>`<span class="pill ${c}"><i class="fa-solid fa-${ic}" aria-hidden="true"></i>${t}</span>`;
+function finFicha(d,E){
+  const tj=d.tipo==="tarjeta", ic=tj?"credit-card":"file-invoice-dollar";
+  const est=d.inactiva?finPill("p-no","circle-pause","Inactiva"):tj?(E.recibos[0]&&E.recibos[0].est==="no"?finPill("p-warn","scale-unbalanced","Último recibo sin cuadrar"):finPill("p-ok","circle-check","Al día")):E.acabada?finPill("p-ok","circle-check","Pagada"):E.rest==null?finPill("p-warn","circle-question","Faltan los plazos"):finPill("p-acc","clock",`Quedan ${E.rest} ${E.rest===1?"cuota":"cuotas"}`);
+  const cab=`<div class="row"><h2><i class="fa-solid fa-${ic}" aria-hidden="true"></i>${esc(d.nombre)}</h2><span class="spacer"></span>${est}</div>
+   <p class="sub">${esc(d.entidad||(tj?"Tarjeta de crédito":"Financiación"))}${d.num?` · acabada en ${esc(d.num)}`:""} · cobros con «${esc(d.patron||"—")}»${E.ult?` · último el ${fdate(E.ult.f)} (${esc(accShort(E.ult.acc))})`:" · sin cobros todavía"}</p>
+   <p>${d.origen?`<b>Qué compraste:</b> ${esc(d.origen)}`:`<span class="sub"><i class="fa-solid fa-circle-question" aria-hidden="true"></i> ¿Qué compraste? Apúntalo en «Editar».</span>`}</p>`;
+  const acc=`<div class="row">${tj?`<button type="button" class="btn sm primary" data-fin-impb="${esc(d.id)}"><i class="fa-solid fa-file-import" aria-hidden="true"></i>Importar extracto</button><button type="button" class="btn sm" data-fin-apl="${esc(d.id)}"><i class="fa-solid fa-clock" aria-hidden="true"></i>Aplazar una compra</button>`:""}<button type="button" class="btn sm" data-fin-edit="${esc(d.id)}"><i class="fa-solid fa-pen" aria-hidden="true"></i>Editar</button><input type="file" accept=".xls,.xlsx" hidden data-fin-file="${esc(d.id)}" aria-label="Extracto de ${esc(d.nombre)}"></div>`;
+  if(!tj) return `<article class="panel" id="fin-${esc(d.id)}">${cab}
+   <p><b>${eur0(E.pend)}</b> pendientes · cuota de ${eur0(+d.cuota||0)} · ${E.pag} de ${d.cuotas||"?"} cuotas pagadas${+d.importe?` · financiado ${eur0(+d.importe)}`:""}${d.primera?` · primera el ${fdate(d.primera)}`:""}${E.fin?` · última el ${fdate(E.fin)}`:""}</p>${acc}</article>`;
+  const ap=E.apl.length?`<div class="tbl-wrap cards"><table data-plegable><thead><tr><th>Compra aplazada</th><th class="num">Total</th><th class="num">Cuota</th><th class="num">Pagadas</th><th class="num">Pendiente</th><th>Última cuota</th><th><span class="sr-only">Acciones</span></th></tr></thead><tbody>${E.apl.map(a=>`<tr><td class="ttl">${esc(finAplNom(a))}<div class="sub">${fdate(a.f)} · ${a.plazos} plazos${a.nombre?` · ${esc(nomMov(a.d))}`:""}</div></td><td class="num">${eur0(-a.imp)}</td><td class="num">${eur0(a.cuota)}</td><td class="num">${a.pag} de ${a.plazos}</td><td class="num prin">${a.rest?eur0(a.pend):finPill("p-ok","circle-check","Pagada")}</td><td>${esc(mLabel(a.fin))}</td><td><button type="button" class="btn sm" data-fin-edapl="${esc(d.id)}|${esc(a.k)}" aria-label="Editar el aplazamiento de ${esc(a.d)}"><i class="fa-solid fa-pen" aria-hidden="true"></i>Editar</button> <button type="button" class="btn sm" data-fin-quitapl="${esc(d.id)}|${esc(a.k)}" aria-label="Quitar el aplazamiento de ${esc(a.d)}">Quitar</button></td></tr>`).join("")}</tbody></table></div>`:"";
+  const fila=x=>`<tr><td class="ttl">${fdate(x.r.f)}<div class="sub">compras de ${esc(mLabel(addMonths(x.M,-1)))}</div></td><td class="num prin">${eur0(-x.r.imp)}</td><td class="num">${x.est==="sin"?"—":eur0(x.compras)}</td><td class="num">${x.est==="sin"?"—":eur0(x.cuotas)}</td><td>${x.est==="ok"?finPill("p-ok","circle-check","Cuadra"):x.est==="sin"?finPill("p-no","minus","Sin extracto"):finPill("p-warn","scale-unbalanced",(x.dif>0?"Faltan ":"Sobran ")+eur0(Math.abs(x.dif)))}</td></tr>`;
+  const tabla=L=>`<div class="tbl-wrap cards"><table data-plegable><thead><tr><th>Recibo</th><th class="num">Importe</th><th class="num">Compras</th><th class="num">Cuotas</th><th>Estado</th></tr></thead><tbody>${L.map(fila).join("")}</tbody></table></div>`;
+  const rec=E.recibos.length?`<p class="u-m-0"><b>Recibos</b></p>${tabla(E.recibos.slice(0,6))}${E.recibos.length>6?`<details><summary>Ver los ${E.recibos.length-6} recibos anteriores</summary>${tabla(E.recibos.slice(6))}</details>`:""}`:"";
+  const cm=E.movs.slice().sort((a,b)=>a.f<b.f?1:-1);
+  const com=cm.length?`<details><summary>Compras del extracto (${cm.length}, desde el ${fdate(cm[cm.length-1].f)})</summary><div class="tbl-wrap cards"><table data-plegable><thead><tr><th>Compra</th><th class="num">Importe</th><th>Estado</th><th><span class="sr-only">Acciones</span></th></tr></thead><tbody>${cm.map(m=>`<tr><td class="ttl">${esc(m.d)}<div class="sub">${fdate(m.f)}</div></td><td class="num prin">${eur0(m.imp)}</td><td>${E.aplK.has(finK(m))?finPill("p-acc","clock","Aplazada"):esc(m.est||"")}</td><td>${m.imp<0&&!E.aplK.has(finK(m))?`<button type="button" class="btn sm" data-fin-apl="${esc(d.id)}" data-fin-k="${esc(finK(m))}" aria-label="Aplazar ${esc(m.d)}">Aplazar</button>`:""}</td></tr>`).join("")}</tbody></table></div></details>`:`<p class="note">Aún no hay compras: pulsa «Importar extracto» con el Excel de movimientos de la tarjeta que descargas de tu banco.</p>`;
+  return `<article class="panel" id="fin-${esc(d.id)}">${cab}
+   <p><b>${eur0(E.pend)}</b> pendientes${E.porLiq>0.005?` (incluye ${eur0(E.porLiq)} de compras sin liquidar)`:""} · cuotas de aplazados: ${eur0(E.cuotaMes)} al mes</p>${acc}${ap}${rec}${com}</article>`;
+}
+function vFin(){
+  const D=DEUDAS(), act=D.filter(d=>!d.inactiva), Es=new Map(D.map(d=>[d.id,finEstado(d)])), Q=finPreguntas();
+  const viva=finR2(act.reduce((t,d)=>t+(Es.get(d.id).pend||0),0)), mes=finR2(act.reduce((t,d)=>t+(Es.get(d.id).cuotaMes||0),0));
+  return `<section class="view">
+  <div><h2>Financiaciones</h2><p class="lead">Tarjetas de crédito y compras financiadas. No son cuentas: lo que debes resta del patrimonio. El gasto de cada mes sigue siendo el recibo que pasa el banco; aquí ves qué hay dentro de cada recibo.</p></div>
+  <div class="row"><button type="button" class="btn primary" id="fin-nueva"><i class="fa-solid fa-plus" aria-hidden="true"></i>Añadir financiación</button></div>
+  <div class="kpis">
+   <div class="kpi"><b>${eur0(viva)}</b><span>Deuda viva · ${act.length} ${act.length===1?"activa":"activas"}</span></div>
+   <div class="kpi"><b>${eur0(mes)}</b><span>Cuotas al mes</span></div>
+   <div class="kpi"><b>${Q.length}</b><span>${Q.length===1?"Pregunta pendiente":"Preguntas pendientes"}</span></div>
+  </div>
+  ${(()=>{ const F=finCuotasMes(); return F?`<div class="panel"><h2>Cuotas que te quedan</h2><p class="note">Lo que pagarás cada mes en cuotas de tus financiaciones, hasta que se acaben.</p><div class="chart" id="ch-fin"></div></div>`:""; })()}
+  ${Q.length?`<div class="panel"><h2>Cobros por aclarar (${Q.length})</h2><p class="note">Cobros de entidades financieras o de tarjetas cuyo origen no está en la app.</p>${finPreguntasHTML(Q)}</div>`:""}
+  ${D.length?D.slice().sort((a,b)=>(a.inactiva?1:0)-(b.inactiva?1:0)).map(d=>finFicha(d,Es.get(d.id))).join(""):`<div class="panel empty">Aún no hay financiaciones. Crea una con «Añadir financiación» o desde las preguntas de «Por revisar».</div>`}
+  </section>`;
+}
+const finGuarda=L=>{ S.cfg.deudas=L; saveCfg(); render(); };
+function abrirFin(id,pre={}){ const d=Object.assign({tipo:"prestamo"},DEUDAS().find(x=>x.id===id)||{},id?{}:pre), root=hojaRaiz(), tj=d.tipo==="tarjeta";
+  const fld=(k,t,inp,ayuda="")=>`<label class="f"><span>${t}</span>${inp}${ayuda?`<small class="sub">${ayuda}</small>`:""}</label>`;
+  root.innerHTML=`<div class="drawer sheet" id="fn" aria-labelledby="fn-t">
+   <div class="row"><h2 id="fn-t">${id?"Editar financiación":"Nueva financiación"}</h2><span class="spacer"></span><button type="button" class="icon-btn" data-cerrar-fn aria-label="Cerrar"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></div>
+   ${fld("tipo","Tipo",`<select id="fn-tipo"><option value="prestamo"${tj?"":" selected"}>Compra financiada o préstamo (cuotas fijas)</option><option value="tarjeta"${tj?" selected":""}>Tarjeta de crédito</option></select>`)}
+   ${fld("nombre","Nombre",`<input id="fn-nombre" value="${esc(d.nombre||"")}" placeholder="Cetelem, Tarjeta ING…">`)}
+   ${fld("entidad","Entidad",`<input id="fn-entidad" value="${esc(d.entidad||"")}">`)}
+   ${fld("patron","Texto del cobro en tu cuenta",`<input id="fn-patron" value="${esc(d.patron||"")}">`,"Una parte estable de la descripción del cargo, como «CETELEM» o «Tarjeta crédito». Así la app reconoce cada cuota.")}
+   ${fld("origen","Qué compraste",`<input id="fn-origen" value="${esc(d.origen||"")}" placeholder="Guitarra, sofá…">`)}
+   <div id="fn-pre"${tj?" hidden":""}>
+    ${fld("importe","Importe financiado (€)",`<input type="number" id="fn-importe" step="0.01" min="0" inputmode="decimal" value="${d.importe??""}">`)}
+    ${fld("cuotas","Número de cuotas",`<input type="number" id="fn-cuotas" step="1" min="1" inputmode="numeric" value="${d.cuotas??""}">`)}
+    ${fld("cuota","Cuota (€)",`<input type="number" id="fn-cuota" step="0.01" min="0" inputmode="decimal" value="${d.cuota??""}">`)}
+    ${fld("primera","Fecha de la primera cuota",`<input type="date" id="fn-primera" value="${esc(d.primera||"")}"><small class="sub" data-fecha-de="fn-primera"></small>`)}
+   </div>
+   <div id="fn-tj"${tj?"":" hidden"}>${fld("num","Últimos 4 dígitos de la tarjeta",`<input id="fn-num" maxlength="4" inputmode="numeric" value="${esc(d.num||"")}">`,"Sirven para reconocer su extracto al importarlo.")}</div>
+   <label class="chk"><input type="checkbox" id="fn-inact" class="u-w-auto"${d.inactiva?" checked":""}><span>Ya no está activa (no pregunta por ella ni cuenta como deuda)</span></label>
+   <div class="row actions"><button type="button" class="btn" data-cerrar-fn>Cancelar</button>${id?`<button type="button" class="btn danger" id="fn-del">Eliminar</button>`:""}<span class="spacer"></span><button type="button" class="btn primary" id="fn-ok">Guardar</button></div></div>`;
+  const g=k=>document.getElementById("fn-"+k);
+  root.querySelectorAll("[data-cerrar-fn]").forEach(x=>x.onclick=()=>UI.cerrarHoja());
+  g("tipo").onchange=()=>{ const t=g("tipo").value==="tarjeta"; g("pre").hidden=t; g("tj").hidden=!t; };
+  if(id) g("del").onclick=async()=>{ if(!await UI.confirmar({titulo:"¿Eliminar esta financiación?",texto:"Se borra su ficha, con las compras importadas y los aplazamientos. Tus movimientos no cambian.",accion:"Eliminar",peligro:true})) return; UI.cerrarHoja(); finGuarda(DEUDAS().filter(x=>x.id!==id)); toast("Financiación eliminada"); };
+  g("ok").onclick=()=>{ const tipo=g("tipo").value, nombre=g("nombre").value.trim(), patron=g("patron").value.trim();
+    if(!nombre||!patron){ toast("Indica el nombre y el texto del cobro."); return; }
+    const n=Object.assign({},d,{id:d.id||"d"+uid(),tipo,nombre,entidad:g("entidad").value.trim(),patron,origen:g("origen").value.trim(),inactiva:g("inact").checked});
+    if(tipo==="tarjeta"){ n.num=g("num").value.replace(/\D/g,"").slice(-4); ["importe","cuotas","cuota","primera"].forEach(k=>delete n[k]); }
+    else { const imp=g("importe").valueAsNumber, cs=g("cuotas").valueAsNumber, cu=g("cuota").valueAsNumber; n.importe=imp>0?finR2(imp):null; n.cuotas=cs>0?Math.round(cs):null; n.cuota=cu>0?finR2(cu):null; n.primera=g("primera").value||""; delete n.num; }
+    if(!n.inactiva) delete n.inactiva;
+    if(!id&&tipo==="tarjeta"&&S.finPend){ n.movs=finMezcla(n,S.finPend.movs).movs; if(!n.num) n.num=S.finPend.num||""; S.finPend=null; }
+    UI.cerrarHoja(); finGuarda(id?DEUDAS().map(x=>x.id===id?n:x):DEUDAS().concat([n])); toast(id?"Financiación guardada":"Financiación creada"); };
+  enlazaFechaLarga(root); setTimeout(()=>{ const i=g("nombre"); if(i) i.focus(); },120); }
+function abrirAplazar(id,k,ed){ const d=DEUDAS().find(x=>x.id===id); if(!d) return; const root=hojaRaiz(), ya=new Set((d.apl||[]).map(a=>a.k)), A=ed?(d.apl||[]).find(a=>a.k===ed):null; if(ed&&!A) return;
+  const L=ed?[{f:A.f,d:A.d,imp:A.imp}]:(d.movs||[]).filter(m=>m.imp<0&&!ya.has(finK(m))).sort((a,b)=>a.f<b.f?1:-1);
+  if(!L.length){ toast("Importa antes el extracto de la tarjeta para elegir la compra."); return; }
+  root.innerHTML=`<div class="drawer sheet" id="fa" aria-labelledby="fa-t">
+   <div class="row"><h2 id="fa-t">${ed?"Editar la compra aplazada":"Aplazar una compra"}</h2><span class="spacer"></span><button type="button" class="icon-btn" data-cerrar-fa aria-label="Cerrar"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></div>
+   <p class="u-m-0 sub"><b class="u-c-fg">${esc(d.nombre)}</b> · copia los datos de la compra en «Aplazados» de la app de tu banco</p>
+   <label class="f"><span>Compra</span><select id="fa-k"${ed?" disabled":""}>${L.map(m=>`<option value="${esc(ed||finK(m))}"${finK(m)===k||ed?" selected":""}>${fdate(m.f)} · ${esc(m.d)} · ${eur0(-m.imp)}</option>`).join("")}</select></label>
+   <label class="f"><span>Descripción de la compra</span><input type="text" id="fa-nom" maxlength="40" value="${A?esc(finAplNom(A)):""}" placeholder="iPhone 17, guitarra…"><small class="sub">Es el nombre que verás en el gráfico de cuotas y en Inicio.</small></label>
+   <label class="f"><span>Número total de plazos</span><input type="number" id="fa-n" step="1" min="2" inputmode="numeric" value="${A?A.plazos:""}"></label>
+   <label class="f"><span>Cuota al mes (€)</span><input type="number" id="fa-c" step="0.01" min="0" inputmode="decimal" value="${A?A.cuota:""}"><small class="sub">Lo que el banco llama «Importe capital por cuota». La primera se cobra en el recibo del mes siguiente a la compra.</small></label>
+   <div class="row actions"><button type="button" class="btn" data-cerrar-fa>Cancelar</button><span class="spacer"></span><button type="button" class="btn primary" id="fa-ok">Guardar</button></div></div>`;
+  root.querySelectorAll("[data-cerrar-fa]").forEach(x=>x.onclick=()=>UI.cerrarHoja());
+  { const nom=document.getElementById("fa-nom"), sel=document.getElementById("fa-k"); let tocado=!!A; nom.addEventListener("input",()=>{ tocado=true; }); const pon=()=>{ if(tocado) return; const m=L.find(x=>finK(x)===sel.value); nom.value=m?nomMov(m.d):""; }; sel.addEventListener("change",pon); pon(); }
+  document.getElementById("fa-ok").onclick=()=>{ const kk=document.getElementById("fa-k").value, n=document.getElementById("fa-n").valueAsNumber, c=document.getElementById("fa-c").valueAsNumber, m=ed?L[0]:L.find(x=>finK(x)===kk), nm=document.getElementById("fa-nom").value.trim().slice(0,40);
+    if(!m||!(n>=2)||!(c>0)){ toast("Indica los plazos y la cuota."); return; }
+    UI.cerrarHoja(); finGuarda(DEUDAS().map(x=>x.id===id?Object.assign({},x,{apl:ed?(x.apl||[]).map(a=>a.k===ed?Object.assign({},a,{plazos:Math.round(n),cuota:finR2(c),nombre:nm}):a):(x.apl||[]).concat([{k:kk,f:m.f,d:m.d,imp:m.imp,plazos:Math.round(n),cuota:finR2(c),nombre:nm}])}):x)); toast(ed?"Compra aplazada actualizada":"Compra aplazada"); };
+  setTimeout(()=>{ const i=document.getElementById("fa-n"); if(i) i.focus(); },120); }
+// Extracto de movimientos de una tarjeta de crédito (Excel de ING: «Tarjeta Crédito», FECHA VALOR · DESCRIPCIÓN · ESTADO · IMPORTE)
+const finFecha=c=>{ if(typeof c==="number"&&c>20000) return new Date(Date.UTC(1899,11,30)+Math.round(c)*864e5).toISOString().slice(0,10); const m=String(c||"").match(/(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})/); return m?`${m[3]}-${m[2].padStart(2,"0")}-${m[1].padStart(2,"0")}`:/^\d{4}-\d{2}-\d{2}/.test(String(c))?String(c).slice(0,10):""; };
+async function finLeerTarjeta(file){
+  if(!/\.(xlsx?|ods)$/i.test(file.name||"")) return null;
+  const X=await XLSXlib(), wb=X.read(await file.arrayBuffer(),{type:"array"});
+  for(const n of wb.SheetNames){ const R=X.utils.sheet_to_json(wb.Sheets[n],{header:1,raw:true,defval:""}), txt=R.slice(0,4).flat().join(" ");
+    if(!/tarjeta\s+cr[eé]dito/i.test(txt)) continue;
+    const hi=R.findIndex(r=>r.some(c=>/fecha/i.test(c))&&r.some(c=>/descripci/i.test(c))&&r.some(c=>/importe/i.test(c))); if(hi<0) continue;
+    const H=R[hi].map(c=>sinTildes(String(c))), ci=re=>H.findIndex(h=>re.test(h)), cF=ci(/fecha/), cD=ci(/descripcion/), cI=ci(/importe/), cE=ci(/estado/);
+    const nm=txt.match(/\d{4}\s+\d{4}\s+\d{4}\s+(\d{4})/), movs=[];
+    R.slice(hi+1).forEach(r=>{ const f=finFecha(r[cF]), imp=parseNum(r[cI]); if(!f||imp==null) return; movs.push({f,d:String(r[cD]).replace(/\s+/g," ").trim(),imp:finR2(imp),est:cE>=0?String(r[cE]).trim():""}); });
+    if(movs.length) return {num:nm?nm[1]:"",movs}; }
+  return null; }
+// El extracto nuevo sustituye las fechas que cubre; lo anterior a él se conserva
+function finMezcla(d,movs){ const old=d.movs||[], desde=movs.reduce((a,m)=>m.f<a?m.f:a,"9999"), ks=new Set(old.map(finK));
+  return {movs:old.filter(m=>m.f<desde).concat(movs).sort((a,b)=>a.f<b.f?1:a.f>b.f?-1:0),nuevos:movs.filter(m=>!ks.has(finK(m))).length}; }
+function finAplica(id,T){ const d=DEUDAS().find(x=>x.id===id); if(!d) return; const M=finMezcla(d,T.movs);
+  finGuarda(DEUDAS().map(x=>x.id===id?Object.assign({},x,{movs:M.movs},!x.num&&T.num?{num:T.num}:{}):x));
+  toast(`${T.movs.length} compras leídas en ${d.nombre} (${M.nuevos} ${M.nuevos===1?"nueva":"nuevas"})`); }
+async function finDesdeImport(f){ let T=null; try{ T=await finLeerTarjeta(f); }catch(e){ return false; } if(!T) return false;
+  const tj=DEUDAS().filter(d=>d.tipo==="tarjeta"), d=tj.find(x=>x.num&&x.num===T.num)||(tj.length===1?tj[0]:null);
+  pushNav(); S.view="financiaciones"; try{sessionStorage.setItem("fp-view",S.view)}catch(_){}
+  if(d) finAplica(d.id,T); else { S.finPend=T; render(); abrirFin(null,{tipo:"tarjeta",nombre:"Tarjeta de crédito",patron:"Tarjeta crédito",num:T.num}); toast("Es el extracto de una tarjeta de crédito: crea su ficha y sus compras irán a Financiaciones."); }
+  return true; }
+document.addEventListener("click",e=>{ if(!(e.target instanceof Element)) return; const b=e.target.closest("[data-fin-crear],[data-fin-no],[data-fin-ok],[data-fin-apl],[data-fin-impb],[data-fin-edit],[data-fin-quitapl],[data-fin-edapl],#fin-nueva"); if(!b) return;
+  const ds=b.dataset, dis=k=>{ S.cfg.dismissed=Object.assign({},S.cfg.dismissed,{[k]:1}); saveCfg(); render(); };
+  if(b.id==="fin-nueva") abrirFin(null);
+  else if(ds.finCrear!=null){ const q=finPreguntas().find(x=>x.t==="nueva"&&x.k===ds.finCrear); if(!q) return; const m=(q.u.desc||"").match(FIN_RE), tj=/tarjeta/i.test(q.u.desc)||/liquidaci/i.test(q.u.sub||""), nom=m?m[0].replace(/^\w/,c=>c.toUpperCase()):q.k;
+    abrirFin(null,{tipo:tj?"tarjeta":"prestamo",nombre:tj?"Tarjeta de crédito":nom,patron:m?m[0]:q.k,cuota:tj?undefined:-q.u.imp,primera:tj?"":q.L[0].f}); }
+  else if(ds.finNo!=null){ dis("fin|"+ds.finNo); toast("No volverá a preguntar por ese cobro"); }
+  else if(ds.finOk!=null){ dis("finr|"+ds.finOk); }
+  else if(ds.finApl!=null) abrirAplazar(ds.finApl,ds.finK);
+  else if(ds.finEdit!=null) abrirFin(ds.finEdit);
+  else if(ds.finImpb!=null){ if(S.view!=="financiaciones"){ pushNav(); S.view="financiaciones"; render(); } const i=document.querySelector(`[data-fin-file="${CSS.escape(ds.finImpb)}"]`); if(i) i.click(); }
+  else if(ds.finEdapl!=null){ const [id,...k]=ds.finEdapl.split("|"); abrirAplazar(id,null,k.join("|")); }
+  else if(ds.finQuitapl!=null){ const [id,...k]=ds.finQuitapl.split("|"), kk=k.join("|"); finGuarda(DEUDAS().map(x=>x.id===id?Object.assign({},x,{apl:(x.apl||[]).filter(a=>a.k!==kk)}):x)); toast("Aplazamiento quitado"); }
+});
+document.addEventListener("change",async e=>{ const i=e.target; if(!(i instanceof HTMLInputElement)||i.dataset.finFile==null||!i.files||!i.files[0]) return; const f=i.files[0]; i.value="";
+  try{ const T=await finLeerTarjeta(f); if(!T){ toast(`«${f.name}» no parece el extracto de una tarjeta de crédito.`); return; } finAplica(i.dataset.finFile,T); }catch(err){ console.error(err); toast(`No se pudo leer «${f.name}».`); } });
+function finCuotasMes(){ const act=DEUDAS().filter(d=>!d.inactiva), it=[];
+  act.forEach(d=>{ const e=finEstado(d); if(d.tipo==="tarjeta") e.apl.filter(a=>a.rest>0).forEach(a=>it.push({n:finAplNom(a),cuota:a.cuota,rest:a.rest,fin:a.fin.slice(0,7)})); else if(e.rest>0&&e.fin) it.push({n:d.origen||d.nombre,cuota:+d.cuota||0,rest:e.rest,fin:e.fin.slice(0,7)}); });
+  if(!it.length) return null; const ult=it.reduce((a,x)=>x.fin>a?x.fin:a,it[0].fin), ini=it.reduce((a,x)=>{ const m=addMonths(x.fin,-(x.rest-1)); return m<a?m:a; },ult), ms=[]; for(let m=ini;m<=ult;m=addMonths(m,1)) ms.push(m);
+  const COL=["var(--accent)","var(--gas)","var(--evo-aho)","var(--evo-des)","var(--evo-ing)","var(--pos)"];
+  return {ms,series:it.sort((a,b)=>a.fin<b.fin?-1:1).map((x,i)=>({name:x.n,color:COL[i%COL.length],values:ms.map(m=>m>=addMonths(x.fin,-(x.rest-1))&&m<=x.fin?x.cuota:0)}))}; }
+const finLeyenda=F=>`<ul class="u-m-0 row" aria-label="Leyenda del gráfico">${F.series.map(s=>`<li class="sub"><span aria-hidden="true" style="display:inline-block;width:var(--s3);height:var(--s3);border-radius:2px;background:${s.color}"></span> ${esc(s.name)}</li>`).join("")}</ul>`;
+function drawFinChart(id){ const F=finCuotasMes(), h=document.getElementById(id); if(!F||!h) return; chart(id,F.ms,F.series,{mode:"stack",h:150,label:"Cuotas pendientes por mes: "+F.series.map(s=>s.name).join(", "),tick:v=>v.toLocaleString("es-ES",{maximumFractionDigits:0})+" €"}); }
+function finTarjetaInicio(){ const act=DEUDAS().filter(d=>!d.inactiva); if(!act.length) return [];
+  const Es=act.map(d=>[d,finEstado(d)]), viva=finR2(Es.reduce((t,x)=>t+(x[1].pend||0),0)), mes=finR2(Es.reduce((t,x)=>t+(x[1].cuotaMes||0),0));
+  const F=finCuotasMes(), fines=[]; Es.forEach(([d,e])=>{ if(d.tipo==="tarjeta") e.apl.filter(a=>a.rest>0).forEach(a=>fines.push([a.fin.slice(0,7),finAplNom(a)])); else if(e.rest>0&&e.fin) fines.push([e.fin.slice(0,7),d.origen||d.nombre]); });
+  fines.sort((a,b)=>a[0]<b[0]?-1:1); const p=fines[0];
+  return [["Deudas",`<div class="panel drill pat-card" data-go="financiaciones"><div class="row"><h3>Deudas</h3><span class="spacer"></span><button type="button" class="btn sm" data-go="financiaciones">Ver<span class="sr-only"> financiaciones</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button></div><dl class="kv"><dt>Deuda viva</dt><dd><b>${eur0(viva)}</b></dd><dt>Cuotas al mes</dt><dd>${eur0(mes)}</dd>${p?`<dt>Próxima en acabar</dt><dd>${esc(p[1])} <span class="sub">· ${esc(mLabel(p[0]))}</span></dd>`:""}</dl>${F?`<p class="u-m-0 sub">Cuotas que te quedan, mes a mes</p><div class="chart" id="ch-deu"></div>`:""}</div>`]]; }
 function vPatri(){
   const P=patrimonio(), e=P.etf, closed=e.list.filter(x=>!(x.units>1e-9)), CO=colchon(), PS=patrimonioSerie();
   return `<section class="view">
@@ -7142,9 +7443,10 @@ function vPatri(){
   ${mcp?`<div class="row"><button type="button" class="btn primary" id="q-all"${S.busy?" disabled":""}>Actualizar cotizaciones</button><span class="sub">Precio de cierre del último día de bolsa (plan gratuito de Alpha Vantage). Se actualiza solo una vez al día al abrir esta pestaña.</span></div>`:`<p class="note">Las cotizaciones se pueden traer solas con el conector Alpha Vantage de claude.ai; mientras tanto, introduce el precio a mano en cada fondo.</p>`}
   ${ayudaConector("av")}
   <div class="kpis hero">
-   <div class="kpi"><b>${eur0(P.total)}</b><span>Patrimonio total</span>${PS&&PS.tot.length>1?`<small class="kdelta">${deltaHTML(P.total,PS.tot[PS.tot.length-2],false,true)} <span class="sub">vs fin del mes pasado</span></small>`:""}</div>
+   <div class="kpi"><b>${eur0(P.total)}</b><span>Patrimonio total</span>${(()=>{ const dv=finDeudaViva(); return dv>0.005?`<small class="sub"><i class="fa-solid fa-credit-card" aria-hidden="true"></i> Deudas: −${eur0(dv)} · neto ${eur0(P.total-dv)}</small>`:""; })()}${PS&&PS.tot.length>1?`<small class="kdelta">${deltaHTML(P.total,PS.tot[PS.tot.length-2],false,true)} <span class="sub">vs fin del mes pasado</span></small>`:""}</div>
    ${(()=>{ const E=efSep(P); return `<div class="kpi"><b>${eur0(E.liq)}</b><span>Efectivo · ${E.nLiq} ${E.nLiq===1?"cuenta":"cuentas"}</span>${E.nPlazo.length?`<small class="kdelta"><span class="sub">Además, ${eur0(E.plazo)} a plazo (${esc(E.nPlazo.join(", "))})</span></small>`:""}</div>`; })()}
-   <div class="kpi"><b>${eur0(e.valor)}</b><span>Inversiones${e.held.length>1?` · ${e.held.length} posiciones`:""}</span>${e.plus!=null?`<small class="kdelta" style="color:${e.plus>=0?"var(--ok)":"var(--bad)"}">${e.plus>=0?"+":""}${eur0(e.plus)}${e.aport>0?` · ${pct(e.plus/e.aport)}`:""} <span class="sub">sin realizar</span></small>`:""}</div>
+   ${(()=>{ const PL=ppLista(), LPc=ACCS().filter(a=>a.lp&&!accPP(a)).map(a=>lastSaldo(a.id)?.saldo||0).filter(x=>Math.abs(x)>0.005), lpT=PL.reduce((t,x)=>t+x.valor,0)+LPc.reduce((t,x)=>t+x,0), v=(e.valor||0)+lpT, n=e.held.length+PL.length+LPc.length, conP=PL.filter(x=>x.plus!=null), plus=e.plus!=null||conP.length?(e.plus||0)+conP.reduce((t,x)=>t+x.plus,0):null, ap=(e.plus!=null?e.aport:0)+conP.reduce((t,x)=>t+x.aport,0);
+    return `<div class="kpi"><b>${eur0(e.valor==null&&!PL.length&&!LPc.length?null:v)}</b><span>Inversiones${n>1?` · ${n} posiciones`:""}</span>${plus!=null?`<small class="kdelta" style="color:${plus>=0?"var(--ok)":"var(--bad)"}">${plus>=0?"+":""}${eur0(plus)}${ap>0?` · ${pct(plus/ap)}`:""} <span class="sub">sin realizar</span></small>`:""}${lpT>0.005?`<small class="sub">${eur0(e.valor||0)} líquida · ${eur0(lpT)} a largo plazo</small>`:""}</div>`; })()}
    <div class="kpi"><b style="color:${CO.meses==null?"inherit":CO.meses<3?"var(--bad)":"var(--ok)"}">${CO.meses==null?"—":CO.meses.toLocaleString("es-ES",{maximumFractionDigits:1})+" meses"}</b><span>Colchón · ${eur0(CO.g)} de gasto al mes</span><div class="cushion" title="Recomendado: entre 3 y 6 meses de gasto"><i class="${(CO.meses||0)<3?"bad":"ok"}" style="width:${Math.min(100,(CO.meses||0)/6*100)}%"></i><span style="left:50%"></span></div>${CO.meses==null?"":estHTML(estColchon(CO.meses))}<small class="sub">${CO.meses==null?"Recomendado: de 3 a 6 meses · l":"L"}íquido ${eur0(CO.cash)}${CO.excl.length?` (sin ${esc(CO.excl.join(", "))}: no líquido)`:""}</small></div>
   </div>
   ${PS&&PS.ms.length>1?(()=>{ const n=PS.tot.length, t=PS.tot[n-1], ji=PS.ms.indexOf(thisMonth().slice(0,4)+"-01"), ini=ji>0?PS.tot[ji-1]:null;
@@ -7159,7 +7461,7 @@ function vPatri(){
     <p class="note">El efectivo de cada cuenta es el saldo a la fecha de su último saldo; los movimientos posteriores a esa fecha todavía no están importados.${rowsF.some(a=>F[a].days>STALE_DAYS&&!accSinExtracto(a))?" Hay una cuenta con más de "+STALE_DAYS+" días sin movimientos: importa su extracto.":""}</p></div>`; })()}
   ${e.sinPrecio.length?`<p class="note warn">Falta el precio de ${e.sinPrecio.map(x=>esc(x.nombre)).join(", ")}: su valor no suma al patrimonio hasta que lo introduzcas.</p>`:""}
   ${e.sinUnidades?`<p class="note warn">${e.sinUnidades} filas «Operar» sin unidades: no se encontró «quantity:» en la descripción. Ábrelas en Movimientos y añade las unidades.</p>`:""}
-  ${e.held.length?`<div class="grid2">${e.held.map(etfCard).join("")}</div>`:`<div class="panel empty">Aún no hay operaciones de ETF. Aparecerán aquí al importar las compras de fondos o acciones de tu bróker.</div>`}
+  ${e.held.length||ppLista().length?`<div class="grid2">${ppLista().map(ppCard).join("")}${e.held.map(etfCard).join("")}</div>`:`<div class="panel empty">Aún no hay operaciones de ETF. Aparecerán aquí al importar las compras de fondos o acciones de tu bróker.</div>`}
   ${closed.length?`<details class="panel closed-pos"><summary><b>Sin posición actual</b> <span class="sub">· ${closed.length} ${closed.length===1?"inversión vendida o sin participaciones":"inversiones vendidas o sin participaciones"}</span></summary>
    <div class="u-mt-10 tbl-wrap"><table><thead><tr><th>Inversión</th><th>Última operación</th><th class="num">Operaciones</th><th class="num">Resultado de ventas</th><th class="num">Último precio</th></tr></thead><tbody>${closed.map(x=>`<tr><td><b class="u-b-600">${esc(x.nombre)}</b><div class="code">${esc(x.kind==="valor"?"Private Markets":x.isin==="SIN-ISIN"?"Sin ISIN":x.isin)}</div></td><td class="code">${x.last?fdate(x.last):"—"}</td><td class="num">${x.n}</td><td class="num">${x.manual?`<span class="sub">marcada como vendida</span> <button type="button" class="btn sm" data-ereopen="${esc(x.isin)}">Deshacer</button>`:x.prev?`<span class="sub" title="La venta incluía participaciones anteriores a tus extractos">sin coste conocido</span>`:Math.abs(x.realiz)>0.005?`<span style="color:${x.realiz>=0?"var(--ok)":"var(--bad)"}">${eur(x.realiz)}</span>`:"—"}</td><td class="num">${x.precio!=null?eur(x.precio,4):"—"}</td></tr>`).join("")}</tbody></table></div></details>`:""}
   ${bancosHTML()}
@@ -7298,7 +7600,7 @@ function homeHelp(){
 function vAyuda(){
   const ms=C().months;
   return `<section class="view guide">
-  <div><h2>Ayuda y copias</h2></div>
+  <div class="row"><h2>Ayuda y copias</h2><span class="spacer"></span><button type="button" class="btn sm" data-privacidad><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Dónde están tus datos</button></div>
   <div class="grid2">
    <div class="panel"><h3>Primeros pasos</h3><p class="u-m-0"><button type="button" class="btn sm" data-irmanual="empezar"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Abrir el manual</button></p><ol>
     <li>Da de alta tus cuentas con el asistente de inicio o en <b>Reglas › Cuentas y bancos</b>, con el IBAN de cada una, y añade en <b>Tu nombre</b> el nombre tal como aparece en las transferencias.</li>
@@ -7714,9 +8016,11 @@ function openAccountEditor(id){
    <label class="f"><span>Tipo</span><select id="ae-kind">${ACC_KINDS.map(k=>`<option${cur.kind===k?" selected":""}>${k}</option>`).join("")}</select></label>
    <label class="u-g-8 u-fs-13 row"><input type="checkbox" id="ae-off" class="u-w-auto"${cur.inactiva?" checked":""}> <span><b class="u-b-600">Sin actividad</b> <span class="sub">(cerrada o sin uso): no te recordará importar sus extractos; su historial y su saldo se mantienen</span></span></label>
    <label class="u-g-8 u-fs-13 row"><input type="checkbox" id="ae-nl" class="u-w-auto"${cur.noLiquida?" checked":""}> <span><b class="u-b-600">No es líquida</b> <span class="sub">(un plan o un depósito que no puedes rescatar cuando quieras): suma al patrimonio, pero no cuenta en el colchón de emergencia</span></span></label>
+   <label class="u-g-8 u-fs-13 row"><input type="checkbox" id="ae-lp" class="u-w-auto"${cur.lp?" checked":""}> <span><b class="u-b-600">Inversión a largo plazo</b> <span class="sub">(un depósito, un seguro de ahorro…): su saldo suma a la inversión a largo plazo del patrimonio, no a las cuentas, y no cuenta en el colchón</span></span></label>
    ${a?`<fieldset><legend>Saldo de apertura</legend><p class="u-m-0 sub">Lo que tenía la cuenta antes de su primer movimiento (o lo que no consta como movimiento). Se guarda como un asiento «Saldo inicial» que no cuenta como ingreso y, en el gráfico del patrimonio, entra en esa fecha. Vacío: sin asiento.</p><div class="row"><label class="u-f-1 f"><span>Saldo (€)</span><input id="ae-ap" type="number" step="0.01" value="${aperturaDe(a.id)?aperturaDe(a.id).imp:""}"></label><label class="u-f-1 f"><span>A fecha de</span><input id="ae-apf" type="date" value="${aperturaDe(a.id)?aperturaDe(a.id).f:primerMes01(a.id)}"></label></div></fieldset>`:""}
    ${a?`<fieldset><legend>Hucha de otra cuenta</legend><p class="u-m-0 sub">Si la hucha trae su propio extracto (el PDF de Monzo incluye uno por hucha), deja el texto vacío. Escríbelo solo si sus traspasos se ven únicamente en la cuenta principal: cada uno creará aquí su contrapartida.</p><div class="row"><label class="u-f-1 f"><span>Es una hucha de</span><select id="ae-hde"><option value="">No es una hucha</option>${ACCS().filter(x=>x.id!==a.id&&!x.huchaDe).map(x=>`<option value="${esc(x.id)}"${cur.huchaDe===x.id?" selected":""}>${esc(x.name)}</option>`).join("")}</select></label><label class="u-f-1 f"><span>Texto de sus traspasos</span><input id="ae-htx" value="${esc(cur.huchaTexto||"")}" placeholder="pot_0000…" autocomplete="off" spellcheck="false"></label></div></fieldset>`:""}
    <fieldset><legend>Valor actual</legend><p class="u-m-0 sub">Para una cuenta sin saldo en sus extractos (un plan o un fondo): el valor que tiene hoy. Cuenta en el patrimonio desde esa fecha. Vacío: se usa el saldo de los movimientos.</p><div class="row"><label class="u-f-1 f"><span>Valor (€)</span><input id="ae-val" type="number" step="0.01" value="${cur.valor?cur.valor.saldo:""}"></label><label class="u-f-1 f"><span>A fecha de</span><input id="ae-valf" type="date" value="${cur.valor?cur.valor.f:""}"></label></div></fieldset>
+   ${a?`<fieldset><legend>Plan de pensiones (por participaciones)</legend><p class="u-m-0 sub">Para un plan que no cotiza en bolsa: sus participaciones y el valor liquidativo que ves en tu banco. Su valor (participaciones × valor liquidativo) cuenta como inversión, no como efectivo, y lo actualizas en Patrimonio. Vacío: no lo es.</p><div class="row"><label class="u-f-1 f"><span>Participaciones</span><input id="ae-ppu" type="number" step="0.000001" min="0" inputmode="decimal" value="${cur.pp?cur.pp.u:""}"></label><label class="u-f-1 f"><span>Valor liquidativo (€)</span><input id="ae-ppvl" type="number" step="0.000001" min="0" inputmode="decimal" value="${cur.pp?cur.pp.vl:""}"></label></div><div class="row"><label class="u-f-1 f"><span>Fecha del valor</span><input id="ae-ppf" type="date" value="${cur.pp?cur.pp.f:""}"></label><label class="u-f-1 f"><span>Total aportado (€)</span><input id="ae-ppa" type="number" step="0.01" min="0" inputmode="decimal" value="${cur.pp&&cur.pp.aport?cur.pp.aport:""}"></label></div></fieldset>`:""}
    <fieldset><legend>Color</legend><div class="colorpick">${COLOR_ORDER.map(k=>`<button type="button" data-aec="${k}" aria-pressed="${(cur.c||"")===k}" style="background:${PAL[k]}" title="${COLOR_LBL[k]}" aria-label="${COLOR_LBL[k]}"></button>`).join("")}</div></fieldset>
    <p class="note" id="ae-hint">${esc(bankHint(BANKS.find(b=>b.id===cur.bank)||BANKS[0]))}</p>
    ${a?`<p class="u-m-0 sub">El identificador interno (${esc(a.id)}) no cambia: tus movimientos siguen en esta cuenta.</p>`:""}
@@ -7726,8 +8030,10 @@ function openAccountEditor(id){
   document.getElementById("dbg").addEventListener("click",e=>{ if(e.target.id==="dbg") close(); });
   document.getElementById("ae-bank").onchange=e=>{ const b=BANKS.find(x=>x.id===e.target.value); document.getElementById("ae-hint").textContent=bankHint(b); const nm=document.getElementById("ae-name"); if(!nm.value.trim()) nm.value=b.id==="otro"?"":b.n; };
   root.querySelectorAll("[data-aec]").forEach(b=>b.onclick=()=>{ cur.c=b.dataset.aec; b.dispatchEvent(new Event("input",{bubbles:true})); root.querySelectorAll("[data-aec]").forEach(x=>x.setAttribute("aria-pressed",x===b)); });
-  document.getElementById("ae-save").onclick=()=>{ const bank=document.getElementById("ae-bank").value, name=document.getElementById("ae-name").value.trim()||BANKS.find(b=>b.id===bank).n, kind=document.getElementById("ae-kind").value, inactiva=document.getElementById("ae-off").checked, noLiq=document.getElementById("ae-nl").checked, abr=document.getElementById("ae-abr").value.trim().toUpperCase().slice(0,4), iban=normIban(document.getElementById("ae-iban").value), vs=document.getElementById("ae-val").value.trim(), vf=document.getElementById("ae-valf").value, valor=vs!==""&&vf&&Number.isFinite(+vs)?{f:vf,saldo:Math.round(+vs*100)/100}:null;
+  document.getElementById("ae-save").onclick=()=>{ const bank=document.getElementById("ae-bank").value, name=document.getElementById("ae-name").value.trim()||BANKS.find(b=>b.id===bank).n, kind=document.getElementById("ae-kind").value, inactiva=document.getElementById("ae-off").checked, noLiq=document.getElementById("ae-nl").checked, lpOn=document.getElementById("ae-lp").checked, abr=document.getElementById("ae-abr").value.trim().toUpperCase().slice(0,4), iban=normIban(document.getElementById("ae-iban").value), vs=document.getElementById("ae-val").value.trim(), vf=document.getElementById("ae-valf").value, valor=vs!==""&&vf&&Number.isFinite(+vs)?{f:vf,saldo:Math.round(+vs*100)/100}:null;
     if(vs!==""&&!valor){ toast("Indica el valor y la fecha."); return; }
+    const ppn=k=>a?document.getElementById("ae-pp"+k).valueAsNumber:NaN, ppu=ppn("u"), ppvl=ppn("vl"), ppa=ppn("a"), ppf=a?document.getElementById("ae-ppf").value:"", ppOn=ppu>0||ppvl>0;
+    if(ppOn&&!(ppu>0&&ppvl>0&&ppf)){ toast("Para el plan indica participaciones, valor liquidativo y su fecha (o déjalo todo vacío)."); return; }
     const aps=a?document.getElementById("ae-ap").value.trim():"", apf=a?document.getElementById("ae-apf").value:"";
     const hde=a?document.getElementById("ae-hde").value:"", htx=a?document.getElementById("ae-htx").value.trim():"";
     if(hde&&htx&&htx.length<4){ toast("El texto de sus traspasos debe tener al menos 4 caracteres (o déjalo vacío)."); return; }
@@ -7735,7 +8041,7 @@ function openAccountEditor(id){
     if(iban&&!accIdOk(iban)){ document.getElementById("ae-ibst").innerHTML=`<span class="u-c-bad">${isIban(iban)?"Ese IBAN no es válido: revisa los dígitos.":"Usa el IBAN completo o el número de cuenta (solo letras y números, al menos 8 dígitos)."}</span>`; return; }
     if(iban&&ACCS().some(x=>x.id!==(a&&a.id)&&normIban(x.iban)===iban)){ toast("Ese IBAN ya está en otra cuenta."); return; }
     S.cfg.ownNames=(S.cfg.ownNames||[]).filter(n=>!iban||normIban(n)!==iban);
-    if(a) S.cfg.accounts=ACCS().map(x=>{ if(x.id!==a.id) return x; const y=Object.assign({},x,{name,bank,kind,c:cur.c||x.c}); if(inactiva) y.inactiva=true; else delete y.inactiva; if(abr) y.abr=abr; else delete y.abr; if(iban) y.iban=iban; else delete y.iban; if(valor) y.valor=valor; else delete y.valor; if(noLiq) y.noLiquida=true; else delete y.noLiquida; if(hde){ y.huchaDe=hde; y.huchaTexto=htx; } else { delete y.huchaDe; delete y.huchaTexto; } return y; });
+    if(a) S.cfg.accounts=ACCS().map(x=>{ if(x.id!==a.id) return x; const y=Object.assign({},x,{name,bank,kind,c:cur.c||x.c}); if(inactiva) y.inactiva=true; else delete y.inactiva; if(abr) y.abr=abr; else delete y.abr; if(iban) y.iban=iban; else delete y.iban; if(valor) y.valor=valor; else delete y.valor; if(noLiq) y.noLiquida=true; else delete y.noLiquida; if(lpOn) y.lp=true; else delete y.lp; if(ppOn){ const h=((x.pp||{}).hist||[]).filter(q=>q.f!==ppf).concat([{f:ppf,vl:ppvl}]).sort((m,n)=>m.f<n.f?-1:1); y.pp={u:ppu,vl:ppvl,f:ppf,hist:h}; if(ppa>0) y.pp.aport=Math.round(ppa*100)/100; } else delete y.pp; if(hde){ y.huchaDe=hde; y.huchaTexto=htx; } else { delete y.huchaDe; delete y.huchaTexto; } return y; });
     else S.cfg.accounts=ACCS().concat([Object.assign({id:newAccId(name),name,bank,kind,c:cur.c||(BANKS.find(b=>b.id===bank)||{}).c||"gris"},abr?{abr}:{},iban?{iban}:{})]);
     if(a) setOpening(a.id,aps===""?null:+aps,apf);
     if(hde&&sincronizaHuchas()) commit();
@@ -7945,7 +8251,7 @@ async function offer(filename,data){
 async function handleFiles(files){
   const imgs=files.filter(isImgFile); if(imgs.length){ if(shotAvailable()) openShotReader(imgs); else toast("Para leer capturas abre la herramienta en claude.ai."); files=files.filter(f=>!isImgFile(f)); }
   const blocks=[];
-  for(const f of files){ try{ blocks.push(...await readFile(f)); }catch(e){ console.error(e); toast(e&&e.message==="sin-tabla"?`«${f.name}»: no se encuentra una tabla con fecha, descripción e importe.`:`No se pudo leer «${f.name}».`); } }
+  for(const f of files){ try{ if(await finDesdeImport(f)) continue; blocks.push(...await readFile(f)); }catch(e){ console.error(e); toast(e&&e.message==="sin-tabla"?`«${f.name}»: no se encuentra una tabla con fecha, descripción e importe.`:`No se pudo leer «${f.name}».`); } }
   if(blocks.length){ S.pending=(S.pending||[]).concat(blocks); render(); }
 }
 // Navegar desde una categoría, subcategoría o cifra a sus movimientos
@@ -8004,6 +8310,7 @@ function bindPeriod(){ const s=document.getElementById("sel-year"); if(s) s.onch
 const on=(id,ev,fn)=>{ const e=document.getElementById(id); if(e) e["on"+ev]=fn; };
 const all=(sel,fn)=>document.querySelectorAll(sel).forEach(fn);
 const bind={
+  financiaciones(){ drawFinChart("ch-fin"); },
   manual:()=>bindManual(),
   explorar:()=>bindExplorar(),
   ritmo(){ drawRitmo("ch-prev",true); drawAciertoReal(); drawExplorar(); },
@@ -8108,7 +8415,7 @@ const bind={
   patrimonio(){
     const P=patrimonio(); donut("ch-pat",patParts(P));
     const PS=patrimonioSerie(); if(PS&&document.getElementById("ch-patevo")){ const k=patEvoAll()?0:Math.max(0,PS.ms.length-12), cut=a=>a.slice(k);
-      chart("ch-patevo",cut(PS.ms),PS.accs.map(x=>({name:x.a.name,color:accColor(x.a.id),values:cut(x.vals).map(v=>Math.max(0,v))})).concat([{name:"Inversiones",color:PAL.verde,values:cut(PS.inv)}]),{mode:"stack",label:"Evolución del patrimonio",extra:i=>"Total "+eur0(PS.tot[k+i])}); }
+      chart("ch-patevo",cut(PS.ms),PS.accs.map(x=>({name:x.a.name,color:accColor(x.a.id),values:cut(x.vals).map(v=>Math.max(0,v))})).concat([{name:"Inversión líquida",color:PAL.verde,values:cut(PS.inv.map((v,i)=>v-PS.invLP[i]))}]).concat(PS.invLP.some(v=>v>0)?[{name:"Inversión a largo plazo",color:PAL.oliva,values:cut(PS.invLP)}]:[]),{mode:"stack",label:"Evolución del patrimonio",extra:i=>"Total "+eur0(PS.tot[k+i])}); }
     all("[data-pevo]",b=>b.onclick=()=>{ S.cfg.ui=Object.assign({},S.cfg.ui||{},{patEvo:b.dataset.pevo}); saveCfg(); render(); });
     all("[data-eclose]",b=>b.onclick=()=>{ if(b.dataset.confirm!=="1"){ b.dataset.confirm="1"; b.textContent="Confirmar: ya no la tengo"; return; } const id=b.dataset.eclose, e=etfStats().list.find(x=>x.isin===id); if(!e) return;
       S.cfg.etfs=Object.assign({},S.cfg.etfs,{[id]:Object.assign({},S.cfg.etfs[id]||{},{cerradaHasta:e.last})}); saveCfg(); render(); toast("Marcada como vendida. Si vuelves a comprarla, aparecerá de nuevo."); });
@@ -8119,7 +8426,7 @@ const bind={
       const last=c.hist[c.hist.length-1];
       if(c.fechaNav===fd){ if(last){ c.precio=last.precio; c.fechaNav=last.fechaNav; c.fuente=last.fuente||""; c.actualizado=last.actualizado||today(); } else { delete c.precio; delete c.fechaNav; delete c.fuente; } delete c.cambio; }
       S.cfg.etfs=Object.assign({},S.cfg.etfs,{[id]:c}); saveCfg(); render(); toast(c.fechaNav===fd||!last?"Precio eliminado":"Precio eliminado del historial"); });
-    all("[data-eprecio]",b=>b.onclick=()=>abrirPrecio(b.dataset.eprecio));
+    all("[data-eprecio]",b=>b.onclick=()=>abrirPrecio(b.dataset.eprecio)); all("[data-ppvl]",b=>b.onclick=()=>abrirVL(b.dataset.ppvl));
     // Una vez al día, si ya se usó el botón (permiso concedido) y algún precio es de antes de ayer
     if(mcp&&S.cfg.autoQuotes&&!S.autoQ){ const held=etfStats().held.filter(x=>x.isin!=="SIN-ISIN"&&x.kind!=="valor"&&symbolFor(x.isin)); const y=new Date(Date.now()-864e5).toISOString().slice(0,10);
       if(held.some(x=>!x.fechaNav||x.fechaNav<y)&&(S.cfg.lastAutoQ||"")!==today()){ S.autoQ=true; S.cfg.lastAutoQ=today(); saveCfg(); setTimeout(()=>updateQuotes(held.map(x=>x.isin)),300); } }
@@ -8284,6 +8591,23 @@ S.nav=[]; let NAVH=false;
 // Guarda dónde estabas (página, filtros y altura) antes de ir a otra página
 let NAVSEQ=0, NAVPEND=0;   // NAVPEND: hay una entrada esperando a que termine de cerrarse una capa
 const hojaRaiz=()=>document.getElementById("drawer-root");
+/* Dónde están tus datos (1.34): al abrir, a nuevos y actuales, hasta «No mostrar más» */
+function abrirPrivacidad(){ const root=hojaRaiz(), enDb=S.mode==="db", ok=!!(S.cfg.ui&&S.cfg.ui.privOk);
+  const it=(ic,t,d)=>`<li><i class="fa-solid fa-${ic}" aria-hidden="true"></i><div><b>${t}</b><span class="sub">${d}</span></div></li>`;
+  root.innerHTML=`<div class="drawer sheet" id="pv" aria-labelledby="pv-t">
+   <div class="row"><h2 id="pv-t">Dónde están tus datos</h2><span class="spacer"></span><button type="button" class="icon-btn" data-cerrar-pv aria-label="Cerrar"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></div>
+   <ul class="pv-l">${enDb?
+     it("server","En la base de datos de este artefacto","Se guardan en los servidores de Anthropic (claude.ai), no en tu dispositivo. La app no tiene servidor propio ni envía tus datos a nadie más.")
+    +it("mobile-screen","En todos tus dispositivos","Los ves en cualquier dispositivo donde abras este artefacto con tu cuenta de claude.ai.")
+    +it("user-lock","Quien pueda abrir el artefacto, puede leerlos","No lo compartas. Si quieres que otra persona use la app, que se haga su propia copia: empezará vacía.")
+    +it("key","Protege tu cuenta de claude.ai","Quien entre en tu cuenta ve tus datos: activa la verificación en dos pasos y no compartas la sesión.")
+    :it("laptop","Solo en este navegador","Se guardan en el almacenamiento de este navegador y dispositivo. No se ven en otros dispositivos y se pierden si borras los datos del navegador: haz copias en Ayuda y copias.")
+    +it("user-lock","Quien use este navegador, puede verlos","Usa un perfil del navegador solo tuyo.")}
+    ${it("plug","Conectores y Claude, solo si los usas","Al leer un PDF con Claude, pedir cotizaciones o guardar una copia en Drive, se envía lo necesario a ese servicio, con tu cuenta y tu permiso.")}</ul>
+   <div class="row actions">${ok?"":`<button type="button" class="btn" id="pv-no">No mostrar más</button>`}<span class="spacer"></span><button type="button" class="btn primary" data-cerrar-pv>Entendido</button></div></div>`;
+  root.querySelectorAll("[data-cerrar-pv]").forEach(x=>x.onclick=()=>UI.cerrarHoja());
+  const no=document.getElementById("pv-no"); if(no) no.onclick=()=>{ S.cfg.ui=Object.assign({},S.cfg.ui,{privOk:true}); saveCfg(); UI.cerrarHoja(); toast("No volverá a salir. Lo tienes en Ayuda y copias.","ok"); };
+}
 // Si hay una capa cerrándose (hoja o menú), su retroceso es asíncrono: la entrada de la vista se añade después
 function pushNav(capaCerrando){ const seq=++NAVSEQ; S.nav.push({seq,view:S.view,filter:structuredClone(S.filter),back:S.back,page:S.page,y:window.scrollY}); if(S.nav.length>60) S.nav.shift();
   const meter=()=>{ try{ history.pushState({fp:seq,ma:(history.state&&history.state.ma)||0},""); NAVH=true; }catch(e){ NAVH=false; } };
@@ -8374,6 +8698,7 @@ const VIEW_META={
   resumen:["Resumen","Ingresos, gastos y categorías por mes",'<path d="M5 20V11M12 20V4M19 20v-7"/>'],
   ahorro:["Ahorro","Tasa de ahorro, objetivo y gasto fijo",'<path d="M4 17l6-6 4 4 6-7"/><path d="M15 8h5v5"/>'],
   patrimonio:["Patrimonio","Saldos, ETF y sus precios",'<rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18M16 14.5h2"/>'],
+  financiaciones:["Financiaciones","Tarjetas de crédito y compras a plazos",'<rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 9.5h18M7 15h4"/>'],
   prevision:["Calendario","Cargos e ingresos previstos, día a día",'<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>'],
   ritmo:["Ritmo","Ritmo de gasto y acierto",'<path d="M3 17l5-5 4 3 8-8"/><path d="M15 7h5v5"/>'],
   recurrentes:["Recurrentes","Suscripciones y cargos que se repiten",'<path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20v-4h-4"/>'],
@@ -8389,7 +8714,7 @@ const SECTIONS={
   movimientos:{n:"Movimientos",ic:VIEW_META.movimientos[2],subs:[["movimientos","Todos"],["revision","Por revisar"]]},
   mes:{n:"Este mes",ic:VIEW_META.prevision[2],subs:[["prevision","Calendario"],["ritmo","Ritmo"],["limites","Límites"],["recurrentes","Recurrentes"]]},
   analisis:{n:"Análisis",ic:VIEW_META.resumen[2],subs:[["resumen","Resumen"],["ahorro","Ahorro"],["explorar","Informes"]]},
-  patrimonio:{n:"Patrimonio",ic:VIEW_META.patrimonio[2],subs:[["patrimonio","Patrimonio"]]},
+  patrimonio:{n:"Patrimonio",ic:VIEW_META.patrimonio[2],subs:[["patrimonio","Patrimonio"],["financiaciones","Financiaciones"]]},
   ajustes:{n:"Ajustes",ic:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',subs:[["reglas","Cuentas y reglas"],["ayuda","Copias y ayuda"],["manual","Manual"]]}};
 const SECS=Object.keys(SECTIONS);
 // Subpáginas de cada sección en el menú lateral (solo se ven en el ordenador)
@@ -8438,6 +8763,17 @@ function migraApariencia(){ if(S.mode==="init"||migraApariencia.hecha) return; m
 // «Lo nuevo»: las funciones nuevas, explicadas para quien no ha seguido el historial (la más reciente primero).
 // Cada versión mayor o menor con una función nueva añade aquí su tarjeta, además de su línea en CHANGELOG.
 const NOVEDADES=[
+ {v:"1.41",ic:"chart-simple",t:"Gráficos en el desglose de Inicio",ir:"inicio",txt:"La tarjeta Desglose enseña ahora el reparto entre efectivo e inversiones en una barra, y el colchón en un medidor que marca la franja recomendada de 3 a 6 meses de gasto."},
+ {v:"1.40",ic:"plug-circle-check",t:"Estado de Google en el menú lateral",ir:"ayuda",txt:"Junto a las fechas de los últimos movimientos, el menú lateral dice si estás conectado con Google (Drive para las copias y Calendar para los gastos previstos), con su icono y su texto. Si algo falla, el botón «Reconectar» abre los conectores de claude.ai y «Comprobar» lo vuelve a mirar."},
+ {v:"1.39.2",ic:"chart-column",t:"Cuotas pendientes mes a mes",ir:"financiaciones",txt:"Un gráfico con lo que te queda por pagar de tus financiaciones, mes a mes y por compra, para ver cuándo se libera cada cuota. Está en Financiaciones y en la tarjeta «Deudas» de Inicio."},
+ {v:"1.39.1",ic:"credit-card",t:"Deudas en Inicio",ir:"financiaciones",txt:"En Inicio, la pila de Patrimonio enseña también lo que debes, lo que pagas al mes en cuotas y cuándo acaba la próxima financiación. Si hay cobros por aclarar, aparecen en la pila «De tus extractos»."},
+ {v:"1.39",ic:"credit-card",t:"Financiaciones",ir:"financiaciones",txt:"Tus tarjetas de crédito y compras a plazos, como deuda: lo pendiente, la cuota y cuándo terminan. Importa el extracto de la tarjeta para ver qué hay en cada recibo, y la app te pregunta por los cobros que no sabe de dónde vienen."},
+ {v:"1.38",ic:"money-bill-wave",t:"Pagos en efectivo",ir:"movimientos",txt:"En «Añadir movimiento», elige «Efectivo» como cuenta para apuntar lo que pagas en metálico con su categoría, sin tocar el saldo de tus cuentas."},
+ {v:"1.37",ic:"lock",t:"Marca cuentas como inversión a largo plazo",ir:"manual:largoplazo",txt:"Un depósito o un seguro de ahorro se marca en su cuenta y pasa a la capa de inversión a largo plazo. El manual explica cómo llevar un plan de pensiones."},
+ {v:"1.36",ic:"layer-group",t:"Inversión líquida y a largo plazo",ir:"patrimonio",txt:"Tus fondos y ETF (los puedes vender en días) y tus planes de pensiones (no líquidos) salen por separado en Patrimonio y en el desglose de Inicio."},
+ {v:"1.35",ic:"building-columns",t:"Comisiones e intereses en Inicio",ir:"inicio",txt:"En «De tus extractos», lo que te han pagado y cobrado los bancos este año, de un vistazo. El detalle sigue en Patrimonio."},
+ {v:"1.34",ic:"shield-halved",t:"Dónde están tus datos",ir:"ayuda",txt:"Un aviso al abrir explica dónde se guardan tus datos y quién puede verlos. Con «No mostrar más» no vuelve a salir; lo tienes siempre en Ayuda y copias."},
+ {v:"1.33",ic:"chart-line",t:"Planes de pensiones como inversión",ir:"patrimonio",txt:"Indica en la cuenta del plan sus participaciones y el valor liquidativo: cuenta como inversión con su rendimiento, y lo actualizas en Patrimonio con «Actualizar valor»."},
  {v:"1.32",ic:"layer-group",t:"Inicio en tarjetas apiladas",ir:"inicio",txt:"Como los widgets del móvil: desliza en horizontal (o usa ‹ › y los puntos) para pasar entre ritmo de gasto, en qué se va el dinero y lo que queda por pagar; igual en Patrimonio y en De tus extractos."},
  {v:"1.31",ic:"comment",t:"Comentarios que se ponen solos",ir:"revision",txt:"Si un movimiento tiene el mismo nombre e importe que otros con comentario (PayPal 2,99 € = «Apple Services»), la app te lo propone en Revisión y en su ficha."},
  {v:"1.31",ic:"rotate",t:"Cada servicio con su nombre",ir:"recurrentes",txt:"Recurrentes usa tus comentarios: «Apple Services» en vez de «PayPal», agrupado y con lo que te cuesta al año."},
