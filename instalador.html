@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Finanzas personales · instalador</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css">
+<style>
+:root{color-scheme:light dark;--fg:#1d1d1f;--muted:#6e6e73;--bg:#f5f5f7;--panel:#fff;--accent:#0071e3;--ok:#1b7a32;--bad:#d70015}
+@media (prefers-color-scheme:dark){:root{--fg:#f5f5f7;--muted:#a1a1a6;--bg:#000;--panel:#1c1c1e;--accent:#0a84ff;--ok:#30d158;--bad:#ff453a}}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--fg);font:16px/1.5 Outfit,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:30rem;margin:1.5rem;padding:2rem;background:var(--panel);border-radius:1.25rem;box-shadow:0 1px 3px rgb(0 0 0/.08)}
+h1{margin:0 0 .5rem;font-size:1.6rem;font-weight:600}p{margin:0 0 1rem}.sub{color:var(--muted)}
+button{min-height:44px;padding:0 1.25rem;border:0;border-radius:999px;background:var(--accent);color:#fff;font:inherit;font-weight:600;cursor:pointer}
+button:disabled{opacity:.6;cursor:default}button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+#st{margin:1rem 0 0}#st.ok{color:var(--ok)}#st.bad{color:var(--bad)}
+</style></head><body><main>
+<h1>Finanzas personales</h1>
+<p class="sub">Este instalador descarga la última versión publicada de la app, comprueba que es la auténtica (su huella sha256) y la instala aquí mismo, en este artifact.</p>
+<button type="button" id="go"><i class="fa-solid fa-download" aria-hidden="true"></i> Instalar la app</button>
+<p id="st" role="status" aria-live="polite"></p>
+</main><script>
+const CDN="https://cdn.jsdelivr.net/npm/@malonso11_/finanzas-personales", go=document.getElementById("go"), st=document.getElementById("st");
+const di=(t,c,ic)=>{ st.className=c||""; st.innerHTML=""; if(ic){ const i=document.createElement("i"); i.className="fa-solid "+ic; i.setAttribute("aria-hidden","true"); st.append(i," "); } st.append(t); };
+// Carga un script de npm en un marco aislado y devuelve la variable global que define
+const carga=(url,glob)=>new Promise((res,rej)=>{ const f=document.createElement("iframe"), tok=Math.random().toString(36).slice(2);
+  f.setAttribute("sandbox","allow-scripts"); f.hidden=true; const t=setTimeout(()=>fin(false,"no ha contestado a tiempo"),90000);
+  const oy=e=>{ if(e.source===f.contentWindow&&e.data&&e.data.tok===tok) fin(e.data.ok,e.data.ok?e.data.v:e.data.err); };
+  const fin=(ok,v)=>{ clearTimeout(t); removeEventListener("message",oy); f.remove(); ok?res(v):rej(new Error(v)); };
+  addEventListener("message",oy);
+  f.srcdoc="<script src='"+url+"' onload='parent.postMessage({tok:\""+tok+"\",ok:true,v:window."+glob+"},\"*\")' onerror='parent.postMessage({tok:\""+tok+"\",ok:false,err:\"no se pudo descargar\"},\"*\")'><\/script>";
+  document.body.append(f); });
+const sha=async t=>[...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t)))].map(b=>b.toString(16).padStart(2,"0")).join("");
+go.onclick=async()=>{ go.disabled=true;
+  try{ if(!window.claude||!window.claude.use) throw new Error("ábrelo desde claude.ai, no como archivo suelto");
+    const art=await window.claude.use("artifact");
+    di("Buscando la última versión…","","fa-spinner"); const U=await carga(CDN+"@latest/ultima.js","FP_ULTIMA");
+    if(!U||!/^\d+\.\d+\.\d+$/.test(U.npm||"")||!/^[0-9a-f]{64}$/.test(U.sha256||"")) throw new Error("la información de la versión no tiene el formato esperado");
+    di("Descargando la versión "+U.v+"…","","fa-spinner"); const A=await carga(CDN+"@"+U.npm+"/app.js","FP_APP");
+    if(!A||A.v!==U.v||typeof A.html!=="string"||!A.html.startsWith("<!doctype html>")) throw new Error("el archivo descargado no tiene el formato esperado");
+    di("Comprobando la huella…","","fa-spinner"); if(await sha(A.html)!==U.sha256) throw new Error("la huella no coincide; no se instala nada");
+    di("Instalando…","","fa-spinner"); await art.publish(A.html);
+    di("Instalada la versión "+U.v+". Si no se abre sola, recarga esta página.","ok","fa-circle-check"); }
+  catch(e){ di("No se ha podido instalar: "+(e&&(e.message||e.code)||e)+". Vuelve a pulsar el botón; si sigue fallando, pásale este mensaje a Claude.","bad","fa-circle-exclamation"); go.disabled=false; } };
+</script></body></html>
