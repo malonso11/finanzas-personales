@@ -2,7 +2,7 @@
 #   1. crea la Release vX.Y.Z.W en GitHub, con lo que trae (de la CHANGELOG) y el index.html adjunto;
 #   2. publica esa misma versión en npm, que es lo que las apps leen para saber si hay versión nueva
 #      (claude.ai no deja a las apps leer GitHub directamente, pero sí cargar scripts de jsDelivr/npm).
-# Si la Release o la versión de npm ya existen, ese paso no hace nada. Se puede lanzar a mano (Actions › Run workflow).
+# Si la Release o la versión de npm ya existen, ese paso no hace nada. Al final vacía la caché de jsDelivr. Se puede lanzar a mano (Actions › Run workflow).
 # Usa el secreto NPM_TOKEN del repositorio (Settings › Secrets and variables › Actions).
 name: Publicar versión
 on:
@@ -46,3 +46,17 @@ jobs:
         run: npm publish --access public
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      # jsDelivr guarda unas horas qué versión es «latest»: sin esto, las apps siguen viendo la anterior.
+      # Se espera a que npm sirva la versión nueva (tarda unos minutos en procesarla) y se vacía su caché.
+      - name: Vaciar la caché de jsDelivr
+        env:
+          N: ${{ steps.pkg.outputs.npm }}
+        run: |
+          for i in $(seq 1 40); do
+            [ "$(npm view @malonso11_/finanzas-personales@latest version 2>/dev/null)" = "$N" ] && break
+            sleep 15
+          done
+          for f in ultima.js app.js index.html; do
+            curl -fsS "https://purge.jsdelivr.net/npm/@malonso11_/finanzas-personales@latest/$f" || echo "No se pudo vaciar $f"
+            echo
+          done
